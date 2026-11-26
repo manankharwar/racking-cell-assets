@@ -1,0 +1,565 @@
+"""Generate anodize_shop.usda: a visual-only anodizing shop around the robot racking cell.
+
+Isaac world frame, metres, Z up. Robot base at the origin on a 0.75 m pedestal; the active rack row
+(physics bar + 12 hooks, defined in the Viam config) is at x = 0.53, z = 0.90.
+Nothing in this file has colliders: it never interferes with the arm or the physics parts.
+
+Shop flow shown left to right:
+  incoming skids + tote flow rack -> fenced robot racking cell -> overhead rack rail with a buffer of
+  empty racks (in) and full racks (out) -> flight-bar load station -> anodize tank line under a gantry
+  hoist -> unrack / QC / outbound.
+"""
+import json, math, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PARTS = json.load(open(os.path.join(HERE, "..", "parts", "parts.json")))
+HUNG = json.load(open(os.path.join(HERE, "hung_poses.json")))
+
+RACK_X, HOOK_Z = 0.53, 0.90
+HOOK_Y = [round(0.4125 - 0.075 * k, 4) for k in range(12)]
+HOOK_LEN, TILT = 0.07, math.radians(10)
+ROW_DZ = 0.26           # rack rows: 0.90 (robot load height), 0.64, 0.38
+RAIL_Z = 2.42           # underside of the overhead rack rail
+FILL = ["u50", "l70", "hat60", "notch62", "tab68", "slot64", "u70", "l50"]
+
+# ---------------------------------------------------------------- math
+def qmul(a, b):
+    w1, x1, y1, z1 = a; w2, x2, y2, z2 = b
+    return (w1*w2 - x1*x2 - y1*y2 - z1*z2, w1*x2 + x1*w2 + y1*z2 - z1*y2,
+            w1*y2 - x1*z2 + y1*w2 + z1*x2, w1*z2 + x1*y2 - y1*x2 + z1*w2)
+def qz(a): return (math.cos(a/2), 0, 0, math.sin(a/2))
+def qy(a): return (math.cos(a/2), 0, math.sin(a/2), 0)
+def qx(a): return (math.cos(a/2), math.sin(a/2), 0, 0)
+def rot(q, v):
+    w, x, y, z = q
+    p = qmul(qmul(q, (0, *v)), (w, -x, -y, -z))
+    return p[1:]
+
+# ---------------------------------------------------------------- materials
+MATS = {
+ # name: (diffuse, metallic, roughness, emissive)
+ "Ti":        ((0.56, 0.58, 0.61), 0.9, 0.32, None),
+ "Alu":       ((0.80, 0.82, 0.85), 0.6, 0.35, None),
+ "Steel":     ((0.16, 0.17, 0.18), 0.6, 0.45, None),
+ "Galv":      ((0.68, 0.70, 0.72), 0.85, 0.38, None),
+ "Yellow":    ((0.95, 0.72, 0.04), 0.15, 0.45, None),
+ "FenceBlk":  ((0.05, 0.05, 0.06), 0.3, 0.55, None),
+ "PPGrey":    ((0.70, 0.72, 0.74), 0.0, 0.55, None),
+ "PPBlue":    ((0.20, 0.36, 0.55), 0.0, 0.5, None),
+ "PVCDark":   ((0.17, 0.18, 0.21), 0.0, 0.45, None),
+ "Copper":    ((0.86, 0.47, 0.27), 1.0, 0.28, None),
+ "Cabinet":   ((0.78, 0.79, 0.77), 0.1, 0.45, None),
+ "CabDark":   ((0.20, 0.21, 0.23), 0.2, 0.5, None),
+ "Wood":      ((0.62, 0.47, 0.30), 0.0, 0.85, None),
+ "Card":      ((0.63, 0.49, 0.33), 0.0, 0.9, None),
+ "ToteBlue":  ((0.08, 0.27, 0.58), 0.0, 0.55, None),
+ "ToteGrey":  ((0.38, 0.40, 0.43), 0.0, 0.55, None),
+ "FloorYel":  ((0.96, 0.78, 0.08), 0.0, 0.6, None),
+ "FloorBlk":  ((0.03, 0.03, 0.03), 0.0, 0.6, None),
+ "FloorGrn":  ((0.10, 0.55, 0.25), 0.0, 0.6, None),
+ "Grating":   ((0.30, 0.31, 0.33), 0.7, 0.5, None),
+ "Rubber":    ((0.04, 0.04, 0.04), 0.0, 0.8, None),
+ "LightGrn":  ((0.10, 0.90, 0.25), 0.0, 0.3, (0.1, 2.5, 0.4)),
+ "LightAmb":  ((0.45, 0.28, 0.02), 0.0, 0.3, None),
+ "LightRed":  ((0.38, 0.03, 0.03), 0.0, 0.3, None),
+ "Screen":    ((0.05, 0.12, 0.22), 0.0, 0.2, (0.25, 0.55, 0.9)),
+ "Curtain":   ((0.95, 0.75, 0.05), 0.1, 0.4, None),
+ "LiqRinse":  ((0.50, 0.70, 0.80), 0.0, 0.04, None),
+ "LiqClean":  ((0.62, 0.66, 0.44), 0.0, 0.05, None),
+ "LiqEtch":   ((0.50, 0.52, 0.50), 0.0, 0.06, None),
+ "LiqDeox":   ((0.70, 0.58, 0.32), 0.0, 0.05, None),
+ "LiqAnod":   ((0.10, 0.22, 0.25), 0.0, 0.03, None),
+ "LiqDye":    ((0.02, 0.02, 0.03), 0.0, 0.04, None),
+ "LiqSeal":   ((0.62, 0.70, 0.74), 0.0, 0.04, None),
+ "BlackAnod": ((0.04, 0.04, 0.05), 0.5, 0.3, None),
+ "Label":     ((0.92, 0.92, 0.90), 0.0, 0.6, None),
+}
+
+# ---------------------------------------------------------------- USDA writer
+class W:
+    def __init__(self):
+        self.L, self.ind, self.n = [], 1, 0
+    def _id(self, s): self.n += 1; return f"{s}_{self.n}"
+    def line(self, s): self.L.append("    " * self.ind + s)
+    def open(self, name, t=(0, 0, 0), q=None, mat=None):
+        api = ' (\n' + "    " * self.ind + '    prepend apiSchemas = ["MaterialBindingAPI"]\n' + "    " * self.ind + ')' if mat else ""
+        self.line(f'def Xform "{self._id(name)}"{api}')
+        self.line("{"); self.ind += 1
+        ops = ['"xformOp:translate"']
+        self.line(f"double3 xformOp:translate = ({t[0]:.5f}, {t[1]:.5f}, {t[2]:.5f})")
+        if q:
+            self.line(f"quatf xformOp:orient = ({q[0]:.6f}, {q[1]:.6f}, {q[2]:.6f}, {q[3]:.6f})"); ops.append('"xformOp:orient"')
+        self.line(f"uniform token[] xformOpOrder = [{', '.join(ops)}]")
+        if mat: self.line(f"rel material:binding = </Factory/Looks/{mat}>")
+    def close(self):
+        self.ind -= 1; self.line("}")
+    def _geom(self, kind, name, c, q, mat, extra, scale=None):
+        api = ' (prepend apiSchemas = ["MaterialBindingAPI"])' if mat else ""
+        self.line(f'def {kind} "{self._id(name)}"{api}')
+        self.line("{"); self.ind += 1
+        for e in extra: self.line(e)
+        ops = ['"xformOp:translate"']
+        self.line(f"double3 xformOp:translate = ({c[0]:.5f}, {c[1]:.5f}, {c[2]:.5f})")
+        if q:
+            self.line(f"quatf xformOp:orient = ({q[0]:.6f}, {q[1]:.6f}, {q[2]:.6f}, {q[3]:.6f})"); ops.append('"xformOp:orient"')
+        if scale:
+            self.line(f"float3 xformOp:scale = ({scale[0]:.5f}, {scale[1]:.5f}, {scale[2]:.5f})"); ops.append('"xformOp:scale"')
+        self.line(f"uniform token[] xformOpOrder = [{', '.join(ops)}]")
+        if mat:
+            col = MATS[mat][0]
+            self.line(f"color3f[] primvars:displayColor = [({col[0]}, {col[1]}, {col[2]})]")
+            self.line(f"rel material:binding = </Factory/Looks/{mat}>")
+        self.ind -= 1; self.line("}")
+    def box(self, c, s, mat=None, q=None, name="b"):
+        self._geom("Cube", name, c, q, mat, ["double size = 1"], s)
+    def cyl(self, c, r, h, mat=None, axis="Z", q=None, name="c"):
+        self._geom("Cylinder", name, c, q, mat, [f"double radius = {r}", f"double height = {h}", f'uniform token axis = "{axis}"'])
+    def text(self):
+        hdr = ['#usda 1.0', '(', '    defaultPrim = "Factory"', '    metersPerUnit = 1', '    upAxis = "Z"', ')', '',
+               'def Xform "Factory"', '{']
+        looks = ['    def Scope "Looks"', '    {']
+        for m, (d, met, rough, em) in MATS.items():
+            looks += [f'        def Material "{m}"', '        {',
+                      f'            token outputs:surface.connect = </Factory/Looks/{m}/S.outputs:surface>',
+                      '            def Shader "S"', '            {', '                uniform token info:id = "UsdPreviewSurface"',
+                      f'                color3f inputs:diffuseColor = ({d[0]}, {d[1]}, {d[2]})',
+                      f'                float inputs:metallic = {met}', f'                float inputs:roughness = {rough}']
+            if em: looks.append(f'                color3f inputs:emissiveColor = ({em[0]}, {em[1]}, {em[2]})')
+            looks += ['                token outputs:surface', '            }', '        }']
+        looks += ['    }']
+        return "\n".join(hdr + looks + self.L + ['}', ''])
+
+w = W()
+
+# ---------------------------------------------------------------- reusable pieces
+def bar(p0, p1, t, mat):
+    """Axis-aligned square bar between two points (they differ along exactly one axis)."""
+    c = [(a + b) / 2 for a, b in zip(p0, p1)]
+    s = [abs(a - b) if abs(a - b) > 1e-9 else t for a, b in zip(p0, p1)]
+    w.box(c, s, mat)
+
+def part(ptype, pos, q, mat="Alu"):
+    w.open("part_" + ptype, pos, q, mat)
+    for cx, cy, cz, sx, sy, sz in PARTS[ptype]["boxes"]:
+        w.box((cx, cy, cz), (sx, sy, sz))
+    w.close()
+
+def hook_row(z, with_bar=True):
+    """One rack row in rack-local coords (rack origin = top-row bar centre)."""
+    if with_bar:
+        w.box((0, 0, z), (0.03, 0.92, 0.02))
+    qh = qy(TILT)
+    for y in HOOK_Y:
+        cx = -0.015 - HOOK_LEN / 2 * math.cos(TILT)
+        w.box((cx, y, z + HOOK_LEN / 2 * math.sin(TILT)), (HOOK_LEN, 0.008, 0.008), q=qh)
+
+def rack(origin, yaw=0.0, filled_rows=(), skip_top_bar=False, hanger_to=None, start=0, parts_mat="Alu"):
+    """Titanium anodizing rack. Rows at local z 0, -0.26, -0.52; hooks point to local -x.
+    filled_rows: rows (0..2) to hang parts on, using the measured physics hanging poses."""
+    q = qz(yaw)
+    w.open("rack", origin, q, "Ti")
+    for r in range(3):
+        if not (r == 0 and skip_top_bar):
+            hook_row(-r * ROW_DZ)
+        for sgn in (1, -1):
+            w.box((0, sgn * 0.52, -r * ROW_DZ), (0.022, 0.12, 0.016))      # row bar -> side rod
+    for sgn in (1, -1):
+        w.box((0, sgn * 0.58, -0.04), (0.024, 0.024, 1.18))                 # side rods
+        w.box((0, sgn * 0.30, 0.47), (0.02, 0.02, 0.18), q=qx(sgn * 0.95))   # top braces
+    w.box((0, 0, -0.63), (0.026, 1.18, 0.026))                               # bottom bar
+    w.box((0, 0, 0.55), (0.03, 1.18, 0.03))                                  # top bar
+    if hanger_to is not None:                                                # hanger rod up to trolley / flight bar
+        w.box((0, 0, (0.55 + hanger_to) / 2), (0.022, 0.022, hanger_to - 0.55))
+        w.box((0, 0, hanger_to), (0.07, 0.03, 0.02))
+    w.close()
+    k = start
+    for r in filled_rows:
+        for y in HOOK_Y:
+            t = FILL[k % len(FILL)]; k += 1
+            h = HUNG[t]
+            rel = (h["pos"][0] - RACK_X, h["pos"][1] - h["hook_y"], h["pos"][2] - HOOK_Z)
+            local = (rel[0], y + rel[1], rel[2] - r * ROW_DZ)
+            wp = rot(q, local)
+            part(t, (origin[0] + wp[0], origin[1] + wp[1], origin[2] + wp[2]), qmul(q, tuple(h["q"])), parts_mat)
+    return k
+
+def trolley(x, y, along="y"):
+    """Rail trolley at the rail underside with a hanger hook."""
+    w.open("trolley", (x, y, RAIL_Z), None, "Steel")
+    s = (0.10, 0.16, 0.07) if along == "y" else (0.16, 0.10, 0.07)
+    w.box((0, 0, 0.03), s)
+    for d in (-0.05, 0.05):
+        off = (0, d, 0.075) if along == "y" else (d, 0, 0.075)
+        w.cyl(off, 0.03, 0.05, None, "X" if along == "y" else "Y")
+    w.box((0, 0, -0.03), (0.02, 0.02, 0.06))
+    w.close()
+
+def fence_panel(x0, y0, x1, y1, h=2.0, z0=0.1):
+    """Black mesh guard panel between floor points (x0,y0) and (x1,y1); one axis-aligned run."""
+    L = math.hypot(x1 - x0, y1 - y0)
+    along_x = abs(x1 - x0) > abs(y1 - y0)
+    def P(u, z):  # u along the panel from p0
+        return (x0 + (u if along_x else 0) * (1 if x1 > x0 else -1), y0 + (0 if along_x else u) * (1 if y1 > y0 else -1), z)
+    w.open("fence", (0, 0, 0), None, "FenceBlk")
+    t = 0.025
+    for z in (z0, z0 + h):
+        c = P(L / 2, z); w.box(c, (L, t, t) if along_x else (t, L, t))
+    n = max(2, int(L / 0.1))
+    for i in range(1, n):
+        c = P(L * i / n, z0 + h / 2); w.box(c, (0.004, 0.004, h))
+    m = int(h / 0.1)
+    for j in range(1, m):
+        c = P(L / 2, z0 + h * j / m); w.box(c, (L, 0.004, 0.004) if along_x else (0.004, L, 0.004))
+    w.close()
+
+def post(x, y, h=2.15, mat="Yellow"):
+    w.box((x, y, h / 2), (0.06, 0.06, h), mat)
+    w.box((x, y, 0.005), (0.14, 0.14, 0.01), mat)
+
+def floor_line(p0, p1, wdt=0.08, mat="FloorYel"):
+    c = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 0.0015)
+    L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+    w.box(c, (L, wdt, 0.003), mat, q=qz(math.atan2(p1[1] - p0[1], p1[0] - p0[0])))
+
+def hatch(x0, y0, x1, y1):
+    """Black/yellow hazard hatching on the floor."""
+    w.box(((x0 + x1) / 2, (y0 + y1) / 2, 0.001), (x1 - x0, y1 - y0, 0.002), "FloorBlk")
+    w.open("hatch", (0, 0, 0), qz(0), "FloorYel")
+    step, k = 0.16, 0
+    span = (x1 - x0) + (y1 - y0)
+    while k * step < span:
+        u = k * step
+        # stripe at 45 deg clipped to the rectangle (approximate with short segments)
+        pts = []
+        for s in [i * 0.02 for i in range(int(span / 0.02) + 1)]:
+            x, y = x0 + u - s, y0 + s
+            if x0 <= x <= x1 and y0 <= y <= y1: pts.append((x, y))
+        if len(pts) > 1:
+            (ax, ay), (bx, by) = pts[0], pts[-1]
+            L = math.hypot(bx - ax, by - ay)
+            w.box(((ax + bx) / 2, (ay + by) / 2, 0.0025), (L, 0.06, 0.002), q=qz(math.atan2(by - ay, bx - ax)))
+        k += 1
+    w.close()
+
+def chevron(x, y, yaw):
+    w.open("arrow", (x, y, 0.003), qz(yaw), "FloorYel")
+    for s in (1, -1):
+        w.box((0, s * 0.09, 0), (0.30, 0.07, 0.003), q=qz(s * math.radians(35)))
+    w.close()
+
+def tote(x, y, z, mat="ToteBlue", fill=True, yaw=0.0):
+    w.open("tote", (x, y, z), qz(yaw), mat)
+    L, Wd, H = 0.60, 0.40, 0.22
+    w.box((0, 0, 0.01), (L, Wd, 0.02))
+    for s in (1, -1):
+        w.box((0, s * (Wd / 2 - 0.01), H / 2), (L, 0.02, H))
+        w.box((s * (L / 2 - 0.01), 0, H / 2), (0.02, Wd, H))
+    w.close()
+    if fill:   # a layer of raw parts visible in the tote
+        k = 0
+        for i in range(4):
+            for j in range(3):
+                t = FILL[(i * 3 + j + int(abs(x) * 7)) % 8]
+                lx, ly = -0.21 + i * 0.14, -0.12 + j * 0.12
+                gx, gy = lx * math.cos(yaw) - ly * math.sin(yaw), lx * math.sin(yaw) + ly * math.cos(yaw)
+                part(t, (x + gx, y + gy, z + 0.02), qz(0.6 * i + 1.1 * j))
+
+def pallet(x, y, yaw=0.0):
+    w.open("pallet", (x, y, 0), qz(yaw), "Wood")
+    for dy in (-0.5, 0, 0.5):
+        w.box((0, dy, 0.05), (1.2, 0.1, 0.1))
+    for dx in [-0.55 + 0.1375 * i for i in range(9)]:
+        w.box((dx, 0, 0.13), (0.1, 1.0, 0.025))
+    w.close()
+
+# ================================================================= SCENE
+# ---- 1. robot cell hardware (visual) ----------------------------------------
+w.open("RobotCell")
+# robot riser base plate + anchor bolts
+w.box((0, 0, 0.01), (0.46, 0.46, 0.02), "Steel")
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        w.cyl((sx * 0.19, sy * 0.19, 0.03), 0.012, 0.03, "Galv")
+# parts presentation table: aluminium-extrusion frame with an anodised top (the physics bin sits on it)
+w.open("table", (-0.04, 0.47, 0), None, "Alu")
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        w.box((sx * 0.33, sy * 0.23, 0.37), (0.045, 0.045, 0.74))
+        w.box((sx * 0.33, sy * 0.23, 0.01), (0.07, 0.07, 0.02), "Rubber")
+for z in (0.12, 0.72):
+    for sy in (-1, 1): w.box((0, sy * 0.23, z), (0.705, 0.045, 0.045))
+    for sx in (-1, 1): w.box((sx * 0.33, 0, z), (0.045, 0.505, 0.045))
+w.box((0, 0, 0.745), (0.74, 0.54, 0.012), "BlackAnod")
+w.box((0, 0, 0.15), (0.66, 0.46, 0.012), "Grating")
+w.close()
+# robot controller cabinet + teach pendant inside the guard
+w.box((-0.72, -0.62, 0.30), (0.46, 0.26, 0.56), "Cabinet")
+w.box((-0.72, -0.62, 0.59), (0.47, 0.27, 0.02), "CabDark")
+w.box((-0.98, -0.62, 1.30), (0.03, 0.24, 0.16), "CabDark")
+w.box((-0.962, -0.62, 1.30), (0.004, 0.18, 0.11), "Screen")
+w.close()
+
+# ---- 2. guarding --------------------------------------------------------------
+FX0, FX1, FY0, FY1 = -1.0, 1.1, -1.0, 1.1
+w.open("Guarding")
+# west side with an interlocked door (y -0.35 .. 0.45)
+fence_panel(FX0, FY0, FX0, -0.35); fence_panel(FX0, 0.45, FX0, FY1)
+fence_panel(FX0 - 0.03, -0.33, FX0 - 0.03, 0.43, h=1.95)          # door leaf
+w.box((FX0 - 0.06, 0.38, 1.10), (0.05, 0.09, 0.14), "Yellow")     # interlock switch
+w.box((FX0 - 0.09, 0.38, 1.10), (0.02, 0.03, 0.05), "LightRed")
+# east side
+fence_panel(FX1, FY0, FX1, FY1)
+# south side: rack exit opening x 0.12..0.95 under the rail
+fence_panel(FX0, FY0, 0.12, FY0); fence_panel(0.95, FY0, FX1, FY0)
+# north side: tote window x -0.55..0.05 (low panel) + rack entry opening x 0.12..0.95
+fence_panel(FX0, FY1, -0.55, FY1); fence_panel(-0.55, FY1, 0.05, FY1, h=0.62)
+fence_panel(-0.55, FY1, 0.05, FY1, h=0.55, z0=1.55)
+fence_panel(0.95, FY1, FX1, FY1)
+for x, y in [(FX0, FY0), (FX0, FY1), (FX1, FY0), (FX1, FY1), (FX0, -0.35), (FX0, 0.45), (0.12, FY0), (0.95, FY0),
+             (-0.55, FY1), (0.05, FY1), (0.12, FY1), (0.95, FY1)]:
+    post(x, y)
+# light curtains on the two rack openings
+for y in (FY0, FY1):
+    for x in (0.16, 0.91):
+        w.box((x, y, 0.95), (0.045, 0.045, 1.6), "Curtain")
+        w.box((x + (0.026 if x < 0.5 else -0.026), y, 0.95), (0.006, 0.03, 1.5), "FloorBlk")
+# stack light on the north-east post
+w.cyl((FX1, FY1, 2.20), 0.012, 0.12, "Galv")
+for i, m in enumerate(("LightGrn", "LightAmb", "LightRed")):
+    w.cyl((FX1, FY1, 2.30 + 0.075 * i), 0.035, 0.07, m)
+w.cyl((FX1, FY1, 2.53), 0.035, 0.01, "CabDark")
+# operator HMI pedestal outside the door
+w.box((-1.35, 0.75, 0.55), (0.08, 0.08, 1.1), "Galv")
+w.box((-1.35, 0.75, 1.22), (0.06, 0.38, 0.28), "CabDark", q=qy(math.radians(-20)))
+w.box((-1.38, 0.75, 1.23), (0.01, 0.33, 0.22), "Screen", q=qy(math.radians(-20)))
+w.box((-1.35, 0.98, 1.05), (0.06, 0.06, 0.06), "LightRed")         # e-stop
+w.close()
+
+# ---- 3. floor markings ------------------------------------------------------
+w.open("Floor")
+M = 0.25
+for a, b in [((FX0 - M, FY0 - M), (FX1 + M, FY0 - M)), ((FX1 + M, FY0 - M), (FX1 + M, FY1 + M)),
+             ((FX1 + M, FY1 + M), (FX0 - M, FY1 + M)), ((FX0 - M, FY1 + M), (FX0 - M, FY0 - M))]:
+    floor_line(a, b)
+hatch(0.05, FY0 - 0.6, 1.0, FY0 - 0.05)
+hatch(0.05, FY1 + 0.05, 1.0, FY1 + 0.6)
+for y in (-2.0, -2.6, -3.2, -3.8, -4.4):
+    chevron(RACK_X, y, -math.pi / 2)
+for x in (1.3, 1.9):
+    chevron(x, -5.1, 0)
+# main walkway (green) and aisle edges
+for x in (-1.9, -3.1):
+    floor_line((x, -6.4), (x, 6.4), 0.1)
+w.box((-2.5, 0, 0.0008), (1.1, 12.8, 0.0016), "FloorGrn")
+# tank line perimeter
+for a, b in [((2.2, -6.3), (2.2, 7.6)), ((2.2, 7.6), (6.3, 7.6)), ((6.3, 7.6), (6.3, -6.3)), ((6.3, -6.3), (2.2, -6.3))]:
+    floor_line(a, b, 0.1)
+w.close()
+
+# ---- 4. overhead rack rail + rack buffer ------------------------------------
+w.open("RackRail")
+YA, YB = 3.7, -5.1   # rail leg along y at x = RACK_X, then along +x at y = YB to the line load station
+XE = 2.75
+def ibeam(p0, p1):
+    along_x = abs(p1[0] - p0[0]) > 1e-6
+    L = abs((p1[0] - p0[0]) if along_x else (p1[1] - p0[1]))
+    c = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
+    def S(a, b): return (a, b) if along_x else (b, a)
+    w.box((c[0], c[1], RAIL_Z + 0.08), (*S(L, 0.012), 0.14), "Yellow")
+    for z in (RAIL_Z + 0.01, RAIL_Z + 0.15):
+        w.box((c[0], c[1], z), (*S(L, 0.10), 0.014), "Yellow")
+ibeam((RACK_X, YA), (RACK_X, YB - 0.05))
+ibeam((RACK_X - 0.05, YB), (XE, YB))
+# supports: columns with cantilever arms
+for y in (2.7, 0.0, -2.7):
+    post(1.45, y, RAIL_Z + 0.45, "Yellow")
+    w.box(((1.45 + RACK_X - 0.12) / 2, y, RAIL_Z + 0.30), (1.45 - RACK_X + 0.12, 0.10, 0.12), "Yellow")
+    w.box((RACK_X, y, RAIL_Z + 0.22), (0.06, 0.06, 0.10), "Yellow")
+for x in (RACK_X, 1.9):
+    post(x, YB - 0.8, RAIL_Z + 0.45, "Yellow")
+    w.box((x, YB - 0.4, RAIL_Z + 0.30), (0.10, 0.8, 0.12), "Yellow")
+# load station: trolley + hanger + lower rows (top row bar and hooks are the physics props)
+trolley(RACK_X, 0.0)
+rack((RACK_X, 0.0, HOOK_Z), skip_top_bar=True, hanger_to=RAIL_Z - 0.06 - HOOK_Z)
+w.close()
+# NB: hook_row for the top row of the load-station rack duplicated the physics hooks visually; harmless.
+
+w.open("RackBuffer")
+# empty racks queued on the in-feed side, full racks waiting on the out-feed side
+for y in (1.75, 2.95):
+    trolley(RACK_X, y)
+    rack((RACK_X, y, HOOK_Z), hanger_to=RAIL_Z - 0.06 - HOOK_Z)
+k = 0
+for y in (-1.75, -2.95, -4.15):
+    trolley(RACK_X, y)
+    k = rack((RACK_X, y, HOOK_Z), filled_rows=(0, 1, 2), hanger_to=RAIL_Z - 0.06 - HOOK_Z, start=k)
+trolley(1.65, YB, along="x")
+k = rack((1.65, YB, HOOK_Z), yaw=math.pi / 2, filled_rows=(0, 1, 2), hanger_to=RAIL_Z - 0.06 - HOOK_Z, start=k)
+w.close()
+
+# ---- 5. flight-bar load station (racks go from the rail onto the line's flight bar) ---------------------
+w.open("LoadStation")
+FBZ = 1.95
+for x in (2.75, 4.45):    # A-frame stands
+    for d in (-0.35, 0.35):
+        w.box((x, YB + d, FBZ / 2), (0.08, 0.08, FBZ), "Yellow")
+    w.box((x, YB, FBZ - 0.03), (0.10, 0.80, 0.06), "Yellow")
+    w.box((x, YB, FBZ + 0.03), (0.10, 0.12, 0.06), "Copper")
+w.box((3.6, YB, FBZ + 0.05), (1.95, 0.06, 0.10), "Copper")            # flight bar
+w.box((3.6, YB, FBZ + 0.05), (1.6, 0.065, 0.06), "Galv")
+k = rack((3.6, YB - 0.0, FBZ - 0.70), yaw=math.pi / 2, filled_rows=(0, 1), hanger_to=0.70 - 0.02, start=k)
+w.close()
+
+# ---- 6. anodize tank line ---------------------------------------------------
+TX0, TX1, TTOP = 2.95, 4.35, 1.15
+TANKS = [("soak clean", 0.8, "LiqClean", "PPGrey"), ("rinse", 0.6, "LiqRinse", "PPGrey"),
+         ("etch", 0.8, "LiqEtch", "PPGrey"), ("rinse", 0.6, "LiqRinse", "PPGrey"),
+         ("deox", 0.8, "LiqDeox", "PPGrey"), ("rinse", 0.6, "LiqRinse", "PPGrey"),
+         ("anodize A", 1.2, "LiqAnod", "PVCDark"), ("anodize B", 1.2, "LiqAnod", "PVCDark"),
+         ("rinse", 0.6, "LiqRinse", "PPGrey"), ("black dye", 0.8, "LiqDye", "PPBlue"),
+         ("rinse", 0.6, "LiqRinse", "PPGrey"), ("hot seal", 0.8, "LiqSeal", "PPBlue")]
+w.open("TankLine")
+y = -4.35
+TANK_Y = {}
+for name, L, liq, shell in TANKS:
+    y0, y1 = y, y + L
+    yc = (y0 + y1) / 2
+    TANK_Y.setdefault(name, []).append(yc)
+    wt = 0.04
+    w.open("tank", (0, 0, 0), None, shell)
+    w.box(((TX0 + TX1) / 2, y0 + wt / 2, TTOP / 2), (TX1 - TX0, wt, TTOP))
+    w.box(((TX0 + TX1) / 2, y1 - wt / 2, TTOP / 2), (TX1 - TX0, wt, TTOP))
+    w.box((TX0 + wt / 2, yc, TTOP / 2), (wt, L, TTOP))
+    w.box((TX1 - wt / 2, yc, TTOP / 2), (wt, L, TTOP))
+    for x in (TX0 - 0.02, TX1 + 0.02):                                  # rim flanges
+        w.box((x, yc, TTOP - 0.03), (0.08, L, 0.06))
+    for zz in (0.25, 0.65):                                             # stiffening ribs
+        w.box((TX0 - 0.015, yc, zz), (0.03, L, 0.05))
+    w.close()
+    w.box(((TX0 + TX1) / 2, yc, TTOP - 0.12), (TX1 - TX0 - 0.08, L - 0.08, 0.02), liq)
+    # flight-bar saddles on both rims
+    for x in (TX0 - 0.03, TX1 + 0.03):
+        w.box((x, yc, TTOP + 0.12), (0.09, 0.14, 0.24), "Label" if "anod" not in name else "Copper")
+    # lip exhaust slot along the back rim
+    w.box((TX1 + 0.12, yc, TTOP + 0.05), (0.16, L - 0.06, 0.20), "PPGrey")
+    w.box((TX1 + 0.04, yc, TTOP + 0.05), (0.01, L - 0.12, 0.05), "FloorBlk")
+    w.cyl((TX1 + 0.12, yc, (TTOP + 0.15 + 2.55) / 2), 0.07, 2.55 - TTOP - 0.15, "PPGrey")
+    # identification plate on the front
+    w.box((TX0 - 0.03, yc, 0.85), (0.005, min(0.4, L - 0.15), 0.14), "Label")
+    if "anod" in name:   # cathode bus bars + chiller coil drop
+        for x in (TX0 + 0.08, TX1 - 0.08):
+            w.box((x, yc, TTOP + 0.02), (0.05, L - 0.06, 0.012), "Copper")
+        w.cyl((TX1 - 0.25, y0 + 0.15, TTOP - 0.2), 0.03, 0.5, "Galv")
+    if name == "rinse":  # overflow / spray pipe
+        w.cyl((TX0 + 0.05, yc, TTOP + 0.06), 0.015, L - 0.1, "PPGrey", axis="Y")
+    y = y1 + 0.05
+LINE_END = y
+# front operator platform with grating + handrail at the back
+w.box((2.6, (-4.35 + LINE_END) / 2, 0.15), (0.6, LINE_END + 4.35, 0.3), "Grating")
+for yy in [-4.3 + 1.0 * i for i in range(int((LINE_END + 4.3) / 1.0) + 1)]:
+    w.box((2.32, yy, 0.75), (0.04, 0.04, 0.9), "Yellow")
+w.box((2.32, (-4.35 + LINE_END) / 2, 1.2), (0.05, LINE_END + 4.35, 0.05), "Yellow")
+w.box((2.32, (-4.35 + LINE_END) / 2, 0.75), (0.04, LINE_END + 4.35, 0.04), "Yellow")
+# exhaust header and riser
+w.box((TX1 + 0.12, (-4.35 + LINE_END) / 2, 2.62), (0.45, LINE_END + 4.35, 0.32), "Galv")
+w.cyl((TX1 + 0.12, LINE_END + 0.4, 3.9), 0.28, 2.6, "Galv")
+w.box((TX1 + 0.12, LINE_END + 0.2, 2.62), (0.45, 0.6, 0.32), "Galv")
+w.close()
+
+# ---- 7. gantry hoist with a load lifting out of anodize B -------------------
+w.open("Hoist")
+HZ = 3.35
+for x in (TX0 - 0.35, TX1 + 0.55):
+    w.box((x, (-4.6 + LINE_END + 0.3) / 2, HZ), (0.14, LINE_END + 4.9, 0.22), "Yellow")
+    for yy in (-4.6, (LINE_END - 4.6) / 2, LINE_END + 0.3):
+        w.box((x, yy, HZ / 2), (0.16, 0.16, HZ), "Yellow")
+yb = TANK_Y["anodize B"][0]
+w.box(((TX0 + TX1) / 2 + 0.1, yb, HZ + 0.2), (TX1 - TX0 + 1.05, 0.22, 0.22), "Yellow")   # bridge
+w.box(((TX0 + TX1) / 2, yb, HZ - 0.02), (0.7, 0.5, 0.35), "Yellow")                        # carriage + hoist
+w.box(((TX0 + TX1) / 2, yb, HZ - 0.2), (0.3, 0.28, 0.08), "CabDark")
+LFT = 2.05                                                                                  # flight bar height (lifting)
+for dx in (-0.6, 0.6):
+    w.cyl(((TX0 + TX1) / 2 + dx, yb, (HZ - 0.2 + LFT) / 2), 0.008, HZ - 0.2 - LFT, "Steel")
+    w.box(((TX0 + TX1) / 2 + dx, yb, LFT + 0.08), (0.06, 0.08, 0.1), "Yellow")
+w.box(((TX0 + TX1) / 2, yb, LFT), (1.95, 0.06, 0.10), "Copper")
+k = rack(((TX0 + TX1) / 2, yb, LFT - 0.70), yaw=math.pi / 2, filled_rows=(0, 1, 2), hanger_to=0.68, start=k,
+         parts_mat="Alu")
+w.close()
+
+# loads sitting in tanks: flight bar on the saddles, rack submerged (only the hanger shows)
+w.open("LoadsInTanks")
+for nm in ("anodize A", "black dye", "etch"):
+    yc = TANK_Y[nm][0]
+    w.box(((TX0 + TX1) / 2, yc, TTOP + 0.30), (1.95, 0.06, 0.10), "Copper")
+    rack(((TX0 + TX1) / 2, yc, TTOP + 0.30 - 0.65), yaw=math.pi / 2, hanger_to=0.63)
+w.close()
+
+# ---- 8. utilities: rectifiers, bus runs, chiller, line control ----------------
+w.open("Utilities")
+for i, yy in enumerate(TANK_Y["anodize A"] + TANK_Y["anodize B"]):
+    w.box((5.45, yy, 0.85), (0.7, 0.8, 1.7), "Cabinet")
+    w.box((5.45 - 0.351, yy, 1.35), (0.005, 0.3, 0.2), "Screen")
+    w.box((5.45 - 0.351, yy - 0.25, 1.0), (0.005, 0.12, 0.12), "CabDark")
+    for dz in (0.0, 0.08):
+        w.box(((TX1 + 5.10) / 2, yy + 0.25, 1.85 + dz), (5.10 - TX1, 0.06, 0.012), "Copper")
+    w.box((5.07, yy + 0.25, 1.53), (0.06, 0.06, 0.66), "Copper")
+w.box((5.6, -3.4, 0.9), (1.1, 1.6, 1.8), "Cabinet")                     # chiller
+for dy in (-0.4, 0.4):
+    w.cyl((5.6, -3.4 + dy, 1.85), 0.3, 0.1, "CabDark")
+for yy in (-2.2, -1.9):
+    w.cyl((4.95, yy, 0.4), 0.04, 1.2, "PVCDark", axis="X")
+w.cyl((5.7, 4.0, 1.0), 0.45, 2.0, "PPGrey")                              # DI water tank
+w.box((2.5, -5.9, 0.9), (0.5, 0.3, 1.8), "Cabinet")                       # line PLC + HMI
+w.box((2.5 - 0.251, -5.9, 1.4), (0.005, 0.24, 0.18), "Screen")
+w.close()
+
+# ---- 9. incoming: skids of machined parts, tote flow rack to the cell ---------
+w.open("Incoming")
+pallet(-4.2, 2.4)
+for i, (dx, dy) in enumerate([(-0.3, -0.25), (0.3, -0.25), (-0.3, 0.25), (0.3, 0.25)]):
+    tote(-4.2 + dx, 2.4 + dy, 0.145, "ToteBlue", fill=(i < 2))
+for dx, dy in [(-0.3, -0.25), (0.3, -0.25)]:
+    tote(-4.2 + dx, 2.4 + dy, 0.375, "ToteBlue", fill=True)
+pallet(-4.2, 3.8)
+for dx in (-0.3, 0.3):
+    for dy in (-0.25, 0.25):
+        w.box((-4.2 + dx, 3.8 + dy, 0.40), (0.56, 0.46, 0.52), "Card")
+# gravity flow rack feeding totes to the tote window
+w.open("flowrack", (-0.25, 1.75, 0), None, "Alu")
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        w.box((sx * 0.33, sy * 0.45, 0.55), (0.04, 0.04, 1.1))
+for z, tilt in ((0.62, 0.08), (1.0, 0.08)):
+    w.box((0, 0, z), (0.70, 0.96, 0.03), "Grating", q=qx(tilt))
+w.close()
+tote(-0.45, 1.55, 0.66, "ToteGrey", yaw=math.pi / 2)
+tote(-0.05, 1.55, 0.66, "ToteGrey", yaw=math.pi / 2, fill=False)
+tote(-0.25, 1.95, 1.06, "ToteBlue", yaw=math.pi / 2)
+# pallet jack
+w.open("jack", (-4.2, 1.1, 0), qz(0.2), "Yellow")
+for s in (1, -1): w.box((0.5, s * 0.17, 0.05), (1.1, 0.16, 0.05))
+w.box((-0.1, 0, 0.25), (0.25, 0.5, 0.4))
+w.box((-0.3, 0, 0.75), (0.04, 0.04, 1.0), "Steel", q=qy(-0.35))
+w.close()
+w.close()
+
+# ---- 10. outbound: unrack / QC bench, finished black-anodised parts ------------
+w.open("Outbound")
+ox, oy = 3.6, LINE_END + 1.1
+w.box((ox, oy, 0.43), (1.6, 0.7, 0.04), "BlackAnod")
+for sx in (-1, 1):
+    for sy in (-1, 1): w.box((ox + sx * 0.75, oy + sy * 0.3, 0.21), (0.05, 0.05, 0.42), "Alu")
+w.box((ox, oy + 0.32, 0.9), (1.6, 0.04, 0.9), "Galv")
+w.cyl((ox, oy + 0.15, 1.45), 0.02, 1.4, "Screen", axis="X")      # task light
+for i in range(8):
+    t = FILL[i % 8]
+    part(t, (ox - 0.6 + 0.16 * i, oy - 0.1, 0.45), qz(0.3 * i), "BlackAnod")
+pallet(ox + 1.6, oy + 0.2, math.pi / 2)
+for dx in (-0.25, 0.25):
+    for dy in (-0.3, 0.3):
+        tote(ox + 1.6 + dx, oy + 0.2 + dy, 0.145, "ToteGrey", fill=False, yaw=math.pi / 2)
+w.close()
+
+out = os.path.join(HERE, "anodize_shop.usda")
+open(out, "w").write(w.text())
+print(out, os.path.getsize(out) // 1024, "KB,", w.n, "prims")

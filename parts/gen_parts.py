@@ -1,96 +1,113 @@
-"""Generate sheet-metal part USDs: physics (rigid body) and visual-only twins.
-Units metres, Z up. Part origin: centre of the footprint, z=0 at the bottom of the base."""
+"""Generate sheet-metal part USDs (physics + visual twins) and parts.json (geometry for the cell script).
+Units metres, Z up. Part origin: centre of the footprint bounding box, z=0 at the bottom of the base.
+Every part has at least one 40 mm 'grip wall' along x with a 12 mm hanging hole near the top at each end."""
 import json
-T = 0.003            # sheet thickness
-HW = 0.040           # wall height
-HOLE = 0.012         # square hanging hole
-HOLE_TOP = 0.006     # hole top edge below wall top
-END = 0.011          # hole centre distance from wall end -> c = L/2 - END
+T, HW, HOLE, HOLE_TOP, END = 0.003, 0.040, 0.012, 0.006, 0.011
 
-def wall_boxes(L, yc):
-    """Wall along x, centred at y=yc, with a hanging hole near the top at each end."""
+def wall(xc, L, yc):
+    """Wall along x (centre xc, length L) at y=yc with a hanging hole at each end."""
     c = L/2 - END
     z0, z1 = HW - HOLE_TOP - HOLE, HW - HOLE_TOP
-    b = [((0, yc, z0/2), (L, T, z0)),                                   # below the holes
-         ((0, yc, (z1+HW)/2), (L, T, HW-z1))]                           # above the holes
+    b = [((xc, yc, z0/2), (L, T, z0)), ((xc, yc, (z1+HW)/2), (L, T, HW-z1))]
     zm, hm = (z0+z1)/2, z1-z0
-    xs = [(-L/2, -c-HOLE/2), (-c+HOLE/2, c-HOLE/2), (c+HOLE/2, L/2)]      # between/around holes
-    for a, e in xs:
-        b.append((((a+e)/2, yc, zm), (e-a, T, hm)))
+    for a, e in [(-L/2, -c-HOLE/2), (-c+HOLE/2, c-HOLE/2), (c+HOLE/2, L/2)]:
+        b.append(((xc+(a+e)/2, yc, zm), (e-a, T, hm)))
     return b
 
-def base_boxes(L, W, hole=None):
-    """Base plate L x W at z in [0,T]; optional square hole (cx, cy, s)."""
-    if hole is None:
-        return [((0, 0, T/2), (L, W, T))]
-    cx, cy, s = hole
-    b = []
-    b.append(((0, (cy+s/2 + W/2)/2, T/2), (L, W/2-(cy+s/2), T)))        # +y side of hole
-    b.append(((0, (cy-s/2 - W/2)/2, T/2), (L, (cy-s/2)+W/2, T)))        # -y side
-    b.append((((-L/2 + cx-s/2)/2, cy, T/2), ((cx-s/2)+L/2, s, T)))     # -x
-    b.append((((cx+s/2 + L/2)/2, cy, T/2), (L/2-(cx+s/2), s, T)))      # +x
-    return b
+def plate(x0, x1, y0, y1, holes=()):
+    """Flat plate at z in [0,T] over [x0,x1]x[y0,y1] with rectangular holes (cx, cy, sx, sy), cut as strips."""
+    xs = sorted({x0, x1} | {h[0]-h[2]/2 for h in holes} | {h[0]+h[2]/2 for h in holes})
+    ys = sorted({y0, y1} | {h[1]-h[3]/2 for h in holes} | {h[1]+h[3]/2 for h in holes})
+    def inside_hole(x, y):
+        return any(abs(x-h[0]) < h[2]/2 and abs(y-h[1]) < h[3]/2 for h in holes)
+    out = []
+    for i in range(len(xs)-1):                                   # merge cells column by column
+        ya = None
+        for j in range(len(ys)-1):
+            cx, cy = (xs[i]+xs[i+1])/2, (ys[j]+ys[j+1])/2
+            solid = x0 <= cx <= x1 and y0 <= cy <= y1 and not inside_hole(cx, cy)
+            if solid and ya is None: ya = ys[j]
+            if (not solid or j == len(ys)-2) and ya is not None:
+                yb = ys[j+1] if solid else ys[j]
+                out.append((((xs[i]+xs[i+1])/2, (ya+yb)/2, T/2), (xs[i+1]-xs[i], yb-ya, T)))
+                ya = None
+    return out
 
-def u_channel(L, W):         # W = outer width; walls on both long edges
+P = {}
+def add(name, label, boxes, walls):
+    P[name] = dict(label=label, boxes=boxes, walls=walls)
+
+# U-channels: two grip walls, base between
+for L, W in ((0.050, 0.040), (0.070, 0.050)):
     yw = W/2 - T/2
-    return base_boxes(L, W) + wall_boxes(L, yw) + wall_boxes(L, -yw)
-
-def l_bracket(L, D):         # wall on +y edge, mounting hole in the base toward -y
+    add(f"u{int(L*1000)}", "U-channel", plate(-L/2, L/2, -W/2, W/2) + wall(0, L, yw) + wall(0, L, -yw),
+        [dict(yw=yw, xc=0, len=L, body=-1), dict(yw=-yw, xc=0, len=L, body=1)])
+# L-brackets: wall on +y edge, mounting hole in the base
+for L, D in ((0.050, 0.036), (0.070, 0.042)):
     yw = D/2 - T/2
-    return base_boxes(L, D, hole=(0, -D/2 + 0.012, 0.010)) + wall_boxes(L, yw)
+    add(f"l{int(L*1000)}", "L-bracket", plate(-L/2, L/2, -D/2, D/2, [(0, -D/2+0.012, 0.010, 0.010)]) + wall(0, L, yw),
+        [dict(yw=yw, xc=0, len=L, body=-1)])
+# Hat channel: U with outward bottom flanges, slot in the middle of the base
+L, Wi, F = 0.060, 0.032, 0.011
+yw = Wi/2 + T/2
+add("hat60", "hat channel",
+    plate(-L/2, L/2, -Wi/2-T-F, Wi/2+T+F, [(0, 0, 0.022, 0.008)]) + wall(0, L, yw) + wall(0, L, -yw),
+    [dict(yw=yw, xc=0, len=L, body=-1), dict(yw=-yw, xc=0, len=L, body=1)])
+# Notched L: L-bracket whose base has a corner notch and an off-centre hole (asymmetric)
+L, D = 0.062, 0.044
+yw = D/2 - T/2
+add("notch62", "notched bracket",
+    [b for b in plate(-L/2, L/2, -D/2, D/2, [(-L/2+0.011, -D/2+0.008, 0.022, 0.016), (0.015, -0.004, 0.009, 0.009)])]
+    + wall(0, L, yw), [dict(yw=yw, xc=0, len=L, body=-1)])
+# Tab bracket: wall overhangs the base on one side
+Lw, Lb, D = 0.068, 0.044, 0.034
+xc_b = -(Lw-Lb)/2
+yw = D/2 - T/2
+add("tab68", "overhang tab", plate(xc_b-Lb/2, xc_b+Lb/2, -D/2, D/2, [(xc_b, -D/2+0.011, 0.010, 0.010)]) + wall(0, Lw, yw),
+    [dict(yw=yw, xc=0, len=Lw, body=-1)])
+# Slotted U: wide shallow-based U with a long slot through the base
+L, W = 0.064, 0.046
+yw = W/2 - T/2
+add("slot64", "slotted channel", plate(-L/2, L/2, -W/2, W/2, [(0, 0, 0.034, 0.008)]) + wall(0, L, yw) + wall(0, L, -yw),
+    [dict(yw=yw, xc=0, len=L, body=-1), dict(yw=-yw, xc=0, len=L, body=1)])
 
-PARTS = {
-    "u50": dict(kind="U", L=0.050, W=0.040, boxes=u_channel(0.050, 0.040)),
-    "u70": dict(kind="U", L=0.070, W=0.050, boxes=u_channel(0.070, 0.050)),
-    "l50": dict(kind="L", L=0.050, W=0.036, boxes=l_bracket(0.050, 0.036)),
-    "l70": dict(kind="L", L=0.070, W=0.042, boxes=l_bracket(0.070, 0.042)),
-}
-
-def usda(name, boxes, physics, mass):
-    root_api = ' (\n    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]\n)' if physics else ""
-    lines = ['#usda 1.0', '(', '    defaultPrim = "Part"', '    metersPerUnit = 1', '    upAxis = "Z"', ')', '',
-             f'def Xform "Part"{root_api}', '{']
+def usda(boxes, physics, mass):
+    api = ' (\n    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]\n)' if physics else ""
+    L = ['#usda 1.0', '(', '    defaultPrim = "Part"', '    metersPerUnit = 1', '    upAxis = "Z"', ')', '', f'def Xform "Part"{api}', '{']
     if physics:
-        lines += [f'    float physics:mass = {mass:.4f}',
-                  '    float physxRigidBody:sleepThreshold = 0.00005',
-                  '    int physxRigidBody:solverPositionIterationCount = 16',
-                  '    float physxRigidBody:maxDepenetrationVelocity = 0.5']
+        L += [f'    float physics:mass = {mass:.4f}', '    float physxRigidBody:sleepThreshold = 0.00005',
+              '    int physxRigidBody:solverPositionIterationCount = 16', '    float physxRigidBody:maxDepenetrationVelocity = 0.5']
     for i, ((x, y, z), (sx, sy, sz)) in enumerate(boxes):
-        api = ' (\n        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]\n    )' if physics \
-              else ' (\n        prepend apiSchemas = ["MaterialBindingAPI"]\n    )'
-        lines += [f'    def Cube "b{i}"{api}', '    {', '        double size = 1',
-                  f'        double3 xformOp:translate = ({x:.5f}, {y:.5f}, {z:.5f})',
-                  f'        float3 xformOp:scale = ({sx:.5f}, {sy:.5f}, {sz:.5f})',
-                  '        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]',
-                  '        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]',
-                  '        rel material:binding = </Part/Looks/Alu>']
+        sch = '["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]' if physics else '["MaterialBindingAPI"]'
+        L += [f'    def Cube "b{i}" (', f'        prepend apiSchemas = {sch}', '    )', '    {', '        double size = 1',
+              f'        double3 xformOp:translate = ({x:.5f}, {y:.5f}, {z:.5f})',
+              f'        float3 xformOp:scale = ({sx:.5f}, {sy:.5f}, {sz:.5f})',
+              '        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]',
+              '        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]', '        rel material:binding = </Part/Looks/Alu>']
         if physics:
-            lines += ['        rel material:binding:physics = </Part/Looks/Grip>',
-                      '        float physxCollision:contactOffset = 0.0015',
-                      '        float physxCollision:restOffset = 0']
-        lines += ['    }']
-    lines += ['    def Scope "Looks"', '    {',
-              '        def Material "Alu"', '        {',
-              '            token outputs:surface.connect = </Part/Looks/Alu/Shader.outputs:surface>',
-              '            def Shader "Shader"', '            {',
-              '                uniform token info:id = "UsdPreviewSurface"',
-              '                color3f inputs:diffuseColor = (0.80, 0.82, 0.85)',
-              '                float inputs:metallic = 0.6',
-              '                float inputs:roughness = 0.35',
-              '                token outputs:surface', '            }', '        }']
+            L += ['        rel material:binding:physics = </Part/Looks/Grip>',
+                  '        float physxCollision:contactOffset = 0.0015', '        float physxCollision:restOffset = 0']
+        L += ['    }']
+    L += ['    def Scope "Looks"', '    {', '        def Material "Alu"', '        {',
+          '            token outputs:surface.connect = </Part/Looks/Alu/Shader.outputs:surface>',
+          '            def Shader "Shader"', '            {', '                uniform token info:id = "UsdPreviewSurface"',
+          '                color3f inputs:diffuseColor = (0.80, 0.82, 0.85)', '                float inputs:metallic = 0.6',
+          '                float inputs:roughness = 0.35', '                token outputs:surface', '            }', '        }']
     if physics:
-        lines += ['        def Material "Grip" (', '            prepend apiSchemas = ["PhysicsMaterialAPI"]', '        )', '        {',
-                  '            float physics:staticFriction = 0.6', '            float physics:dynamicFriction = 0.5',
-                  '            float physics:restitution = 0', '        }']
-    lines += ['    }', '}', '']
-    return "\n".join(lines)
+        L += ['        def Material "Grip" (', '            prepend apiSchemas = ["PhysicsMaterialAPI"]', '        )', '        {',
+              '            float physics:staticFriction = 0.6', '            float physics:dynamicFriction = 0.5',
+              '            float physics:restitution = 0', '        }']
+    L += ['    }', '}', '']
+    return "\n".join(L)
 
 meta = {}
-for name, p in PARTS.items():
+for name, p in P.items():
     vol = sum(sx*sy*sz for _, (sx, sy, sz) in p["boxes"])
     mass = vol * 2700
-    open(f"{name}.usda", "w").write(usda(name, p["boxes"], True, mass))
-    open(f"{name}_visual.usda", "w").write(usda(name, p["boxes"], False, mass))
-    meta[name] = dict(kind=p["kind"], L=p["L"], W=p["W"], mass=round(mass, 4), boxes=len(p["boxes"]))
-json.dump(meta, open("parts.json", "w"), indent=1)
-print(json.dumps(meta, indent=1))
+    open(f"{name}.usda", "w").write(usda(p["boxes"], True, mass))
+    open(f"{name}_visual.usda", "w").write(usda(p["boxes"], False, mass))
+    meta[name] = dict(label=p["label"], mass=round(mass, 4),
+                      boxes=[[round(v, 5) for v in c + s] for c, s in p["boxes"]],
+                      walls=[{k: round(v, 5) if isinstance(v, float) else v for k, v in w.items()} for w in p["walls"]])
+json.dump(meta, open("parts.json", "w"))
+print({k: (v["label"], v["mass"], len(v["boxes"])) for k, v in meta.items()})

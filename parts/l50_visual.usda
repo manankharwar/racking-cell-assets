@@ -12,8 +12,8 @@ def Xform "Part"
     )
     {
         double size = 1
-        double3 xformOp:translate = (0.00000, 0.00850, 0.00150)
-        float3 xformOp:scale = (0.05000, 0.01900, 0.00300)
+        double3 xformOp:translate = (-0.01500, 0.00000, 0.00150)
+        float3 xformOp:scale = (0.02000, 0.03600, 0.00300)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
         rel material:binding = </Part/Looks/Alu>
@@ -24,7 +24,7 @@ def Xform "Part"
     {
         double size = 1
         double3 xformOp:translate = (0.00000, -0.01450, 0.00150)
-        float3 xformOp:scale = (0.05000, 0.00700, 0.00300)
+        float3 xformOp:scale = (0.01000, 0.00700, 0.00300)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
         rel material:binding = </Part/Looks/Alu>
@@ -34,8 +34,8 @@ def Xform "Part"
     )
     {
         double size = 1
-        double3 xformOp:translate = (-0.01500, -0.00600, 0.00150)
-        float3 xformOp:scale = (0.02000, 0.01000, 0.00300)
+        double3 xformOp:translate = (0.00000, 0.00850, 0.00150)
+        float3 xformOp:scale = (0.01000, 0.01900, 0.00300)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
         rel material:binding = </Part/Looks/Alu>
@@ -45,8 +45,8 @@ def Xform "Part"
     )
     {
         double size = 1
-        double3 xformOp:translate = (0.01500, -0.00600, 0.00150)
-        float3 xformOp:scale = (0.02000, 0.01000, 0.00300)
+        double3 xformOp:translate = (0.01500, 0.00000, 0.00150)
+        float3 xformOp:scale = (0.02000, 0.03600, 0.00300)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
         rel material:binding = </Part/Looks/Alu>

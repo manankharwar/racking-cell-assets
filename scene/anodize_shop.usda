@@ -4809,7 +4809,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.53000, -1.75000, 2.42000)
+            double3 xformOp:translate = (0.53000, -2.00000, 2.42000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             rel material:binding = </Factory/Looks/Steel>
             def Cube "b_571"
@@ -4847,7 +4847,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.53000, -1.75000, 0.90000)
+            double3 xformOp:translate = (0.53000, -2.00000, 0.90000)
             quatf xformOp:orient = (1.000000, 0.000000, 0.000000, 0.000000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Ti>
@@ -5265,7 +5265,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -1.34625, 0.87345)
+            double3 xformOp:translate = (0.46389, -1.59625, 0.87345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -5351,7 +5351,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -1.42157, 0.87048)
+            double3 xformOp:translate = (0.45320, -1.67157, 0.87048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -5423,7 +5423,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -1.49974, 0.87232)
+            double3 xformOp:translate = (0.46246, -1.74974, 0.87232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -5530,7 +5530,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -1.56642, 0.87162)
+            double3 xformOp:translate = (0.45311, -1.81642, 0.87162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -5609,7 +5609,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -1.63668, 0.87078)
+            double3 xformOp:translate = (0.45659, -1.88668, 0.87078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -5681,7 +5681,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -1.72720, 0.87101)
+            double3 xformOp:translate = (0.46150, -1.97720, 0.87101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -5788,7 +5788,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -1.80400, 0.86914)
+            double3 xformOp:translate = (0.45613, -2.05400, 0.86914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -5874,7 +5874,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -1.86542, 0.87454)
+            double3 xformOp:translate = (0.46012, -2.11542, 0.87454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -5946,7 +5946,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -1.94625, 0.87345)
+            double3 xformOp:translate = (0.46389, -2.19625, 0.87345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6032,7 +6032,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -2.02157, 0.87048)
+            double3 xformOp:translate = (0.45320, -2.27157, 0.87048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6104,7 +6104,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -2.09974, 0.87232)
+            double3 xformOp:translate = (0.46246, -2.34974, 0.87232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6211,7 +6211,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -2.16642, 0.87162)
+            double3 xformOp:translate = (0.45311, -2.41642, 0.87162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6290,7 +6290,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -1.33668, 0.61078)
+            double3 xformOp:translate = (0.45659, -1.58668, 0.61078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6362,7 +6362,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -1.42720, 0.61101)
+            double3 xformOp:translate = (0.46150, -1.67720, 0.61101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6469,7 +6469,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -1.50400, 0.60914)
+            double3 xformOp:translate = (0.45613, -1.75400, 0.60914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6555,7 +6555,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -1.56542, 0.61454)
+            double3 xformOp:translate = (0.46012, -1.81542, 0.61454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6627,7 +6627,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -1.64625, 0.61345)
+            double3 xformOp:translate = (0.46389, -1.89625, 0.61345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6713,7 +6713,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -1.72157, 0.61048)
+            double3 xformOp:translate = (0.45320, -1.97157, 0.61048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6785,7 +6785,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -1.79974, 0.61232)
+            double3 xformOp:translate = (0.46246, -2.04974, 0.61232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6892,7 +6892,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -1.86642, 0.61162)
+            double3 xformOp:translate = (0.45311, -2.11642, 0.61162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -6971,7 +6971,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -1.93668, 0.61078)
+            double3 xformOp:translate = (0.45659, -2.18668, 0.61078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7043,7 +7043,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -2.02720, 0.61101)
+            double3 xformOp:translate = (0.46150, -2.27720, 0.61101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7150,7 +7150,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -2.10400, 0.60914)
+            double3 xformOp:translate = (0.45613, -2.35400, 0.60914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7236,7 +7236,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -2.16542, 0.61454)
+            double3 xformOp:translate = (0.46012, -2.41542, 0.61454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7308,7 +7308,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -1.34625, 0.35345)
+            double3 xformOp:translate = (0.46389, -1.59625, 0.35345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7394,7 +7394,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -1.42157, 0.35048)
+            double3 xformOp:translate = (0.45320, -1.67157, 0.35048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7466,7 +7466,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -1.49974, 0.35232)
+            double3 xformOp:translate = (0.46246, -1.74974, 0.35232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7573,7 +7573,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -1.56642, 0.35162)
+            double3 xformOp:translate = (0.45311, -1.81642, 0.35162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7652,7 +7652,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -1.63668, 0.35078)
+            double3 xformOp:translate = (0.45659, -1.88668, 0.35078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7724,7 +7724,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -1.72720, 0.35101)
+            double3 xformOp:translate = (0.46150, -1.97720, 0.35101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7831,7 +7831,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -1.80400, 0.34914)
+            double3 xformOp:translate = (0.45613, -2.05400, 0.34914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7917,7 +7917,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -1.86542, 0.35454)
+            double3 xformOp:translate = (0.46012, -2.11542, 0.35454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -7989,7 +7989,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -1.94625, 0.35345)
+            double3 xformOp:translate = (0.46389, -2.19625, 0.35345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -8075,7 +8075,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -2.02157, 0.35048)
+            double3 xformOp:translate = (0.45320, -2.27157, 0.35048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -8147,7 +8147,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -2.09974, 0.35232)
+            double3 xformOp:translate = (0.46246, -2.34974, 0.35232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -8254,7 +8254,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -2.16642, 0.35162)
+            double3 xformOp:translate = (0.45311, -2.41642, 0.35162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -8333,7 +8333,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.53000, -2.95000, 2.42000)
+            double3 xformOp:translate = (0.53000, -3.15000, 2.42000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             rel material:binding = </Factory/Looks/Steel>
             def Cube "b_1058"
@@ -8371,7 +8371,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.53000, -2.95000, 0.90000)
+            double3 xformOp:translate = (0.53000, -3.15000, 0.90000)
             quatf xformOp:orient = (1.000000, 0.000000, 0.000000, 0.000000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Ti>
@@ -8789,7 +8789,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -2.53668, 0.87078)
+            double3 xformOp:translate = (0.45659, -2.73668, 0.87078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -8861,7 +8861,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -2.62720, 0.87101)
+            double3 xformOp:translate = (0.46150, -2.82720, 0.87101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -8968,7 +8968,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -2.70400, 0.86914)
+            double3 xformOp:translate = (0.45613, -2.90400, 0.86914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9054,7 +9054,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -2.76542, 0.87454)
+            double3 xformOp:translate = (0.46012, -2.96542, 0.87454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9126,7 +9126,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -2.84625, 0.87345)
+            double3 xformOp:translate = (0.46389, -3.04625, 0.87345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9212,7 +9212,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -2.92157, 0.87048)
+            double3 xformOp:translate = (0.45320, -3.12157, 0.87048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9284,7 +9284,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -2.99974, 0.87232)
+            double3 xformOp:translate = (0.46246, -3.19974, 0.87232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9391,7 +9391,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -3.06642, 0.87162)
+            double3 xformOp:translate = (0.45311, -3.26642, 0.87162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9470,7 +9470,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -3.13668, 0.87078)
+            double3 xformOp:translate = (0.45659, -3.33668, 0.87078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9542,7 +9542,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -3.22720, 0.87101)
+            double3 xformOp:translate = (0.46150, -3.42720, 0.87101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9649,7 +9649,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -3.30400, 0.86914)
+            double3 xformOp:translate = (0.45613, -3.50400, 0.86914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9735,7 +9735,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -3.36542, 0.87454)
+            double3 xformOp:translate = (0.46012, -3.56542, 0.87454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9807,7 +9807,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -2.54625, 0.61345)
+            double3 xformOp:translate = (0.46389, -2.74625, 0.61345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9893,7 +9893,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -2.62157, 0.61048)
+            double3 xformOp:translate = (0.45320, -2.82157, 0.61048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -9965,7 +9965,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -2.69974, 0.61232)
+            double3 xformOp:translate = (0.46246, -2.89974, 0.61232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10072,7 +10072,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -2.76642, 0.61162)
+            double3 xformOp:translate = (0.45311, -2.96642, 0.61162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10151,7 +10151,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -2.83668, 0.61078)
+            double3 xformOp:translate = (0.45659, -3.03668, 0.61078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10223,7 +10223,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -2.92720, 0.61101)
+            double3 xformOp:translate = (0.46150, -3.12720, 0.61101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10330,7 +10330,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -3.00400, 0.60914)
+            double3 xformOp:translate = (0.45613, -3.20400, 0.60914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10416,7 +10416,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -3.06542, 0.61454)
+            double3 xformOp:translate = (0.46012, -3.26542, 0.61454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10488,7 +10488,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -3.14625, 0.61345)
+            double3 xformOp:translate = (0.46389, -3.34625, 0.61345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10574,7 +10574,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -3.22157, 0.61048)
+            double3 xformOp:translate = (0.45320, -3.42157, 0.61048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10646,7 +10646,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -3.29974, 0.61232)
+            double3 xformOp:translate = (0.46246, -3.49974, 0.61232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10753,7 +10753,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -3.36642, 0.61162)
+            double3 xformOp:translate = (0.45311, -3.56642, 0.61162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10832,7 +10832,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -2.53668, 0.35078)
+            double3 xformOp:translate = (0.45659, -2.73668, 0.35078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -10904,7 +10904,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -2.62720, 0.35101)
+            double3 xformOp:translate = (0.46150, -2.82720, 0.35101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11011,7 +11011,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -2.70400, 0.34914)
+            double3 xformOp:translate = (0.45613, -2.90400, 0.34914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11097,7 +11097,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -2.76542, 0.35454)
+            double3 xformOp:translate = (0.46012, -2.96542, 0.35454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11169,7 +11169,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -2.84625, 0.35345)
+            double3 xformOp:translate = (0.46389, -3.04625, 0.35345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11255,7 +11255,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -2.92157, 0.35048)
+            double3 xformOp:translate = (0.45320, -3.12157, 0.35048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11327,7 +11327,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -2.99974, 0.35232)
+            double3 xformOp:translate = (0.46246, -3.19974, 0.35232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11434,7 +11434,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -3.06642, 0.35162)
+            double3 xformOp:translate = (0.45311, -3.26642, 0.35162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11513,7 +11513,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -3.13668, 0.35078)
+            double3 xformOp:translate = (0.45659, -3.33668, 0.35078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11585,7 +11585,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -3.22720, 0.35101)
+            double3 xformOp:translate = (0.46150, -3.42720, 0.35101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11692,7 +11692,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -3.30400, 0.34914)
+            double3 xformOp:translate = (0.45613, -3.50400, 0.34914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11778,7 +11778,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -3.36542, 0.35454)
+            double3 xformOp:translate = (0.46012, -3.56542, 0.35454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -11850,7 +11850,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.53000, -4.15000, 2.42000)
+            double3 xformOp:translate = (0.53000, -4.30000, 2.42000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             rel material:binding = </Factory/Looks/Steel>
             def Cube "b_1544"
@@ -11888,7 +11888,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.53000, -4.15000, 0.90000)
+            double3 xformOp:translate = (0.53000, -4.30000, 0.90000)
             quatf xformOp:orient = (1.000000, 0.000000, 0.000000, 0.000000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Ti>
@@ -12306,7 +12306,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -3.74625, 0.87345)
+            double3 xformOp:translate = (0.46389, -3.89625, 0.87345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -12392,7 +12392,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -3.82157, 0.87048)
+            double3 xformOp:translate = (0.45320, -3.97157, 0.87048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -12464,7 +12464,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -3.89974, 0.87232)
+            double3 xformOp:translate = (0.46246, -4.04974, 0.87232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -12571,7 +12571,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -3.96642, 0.87162)
+            double3 xformOp:translate = (0.45311, -4.11642, 0.87162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -12650,7 +12650,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -4.03668, 0.87078)
+            double3 xformOp:translate = (0.45659, -4.18668, 0.87078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -12722,7 +12722,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -4.12720, 0.87101)
+            double3 xformOp:translate = (0.46150, -4.27720, 0.87101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -12829,7 +12829,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -4.20400, 0.86914)
+            double3 xformOp:translate = (0.45613, -4.35400, 0.86914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -12915,7 +12915,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -4.26542, 0.87454)
+            double3 xformOp:translate = (0.46012, -4.41542, 0.87454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -12987,7 +12987,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -4.34625, 0.87345)
+            double3 xformOp:translate = (0.46389, -4.49625, 0.87345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13073,7 +13073,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -4.42157, 0.87048)
+            double3 xformOp:translate = (0.45320, -4.57157, 0.87048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13145,7 +13145,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -4.49974, 0.87232)
+            double3 xformOp:translate = (0.46246, -4.64974, 0.87232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13252,7 +13252,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -4.56642, 0.87162)
+            double3 xformOp:translate = (0.45311, -4.71642, 0.87162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13331,7 +13331,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -3.73668, 0.61078)
+            double3 xformOp:translate = (0.45659, -3.88668, 0.61078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13403,7 +13403,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -3.82720, 0.61101)
+            double3 xformOp:translate = (0.46150, -3.97720, 0.61101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13510,7 +13510,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -3.90400, 0.60914)
+            double3 xformOp:translate = (0.45613, -4.05400, 0.60914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13596,7 +13596,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -3.96542, 0.61454)
+            double3 xformOp:translate = (0.46012, -4.11542, 0.61454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13668,7 +13668,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -4.04625, 0.61345)
+            double3 xformOp:translate = (0.46389, -4.19625, 0.61345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13754,7 +13754,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -4.12157, 0.61048)
+            double3 xformOp:translate = (0.45320, -4.27157, 0.61048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13826,7 +13826,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -4.19974, 0.61232)
+            double3 xformOp:translate = (0.46246, -4.34974, 0.61232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -13933,7 +13933,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -4.26642, 0.61162)
+            double3 xformOp:translate = (0.45311, -4.41642, 0.61162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14012,7 +14012,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -4.33668, 0.61078)
+            double3 xformOp:translate = (0.45659, -4.48668, 0.61078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14084,7 +14084,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -4.42720, 0.61101)
+            double3 xformOp:translate = (0.46150, -4.57720, 0.61101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14191,7 +14191,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -4.50400, 0.60914)
+            double3 xformOp:translate = (0.45613, -4.65400, 0.60914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14277,7 +14277,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -4.56542, 0.61454)
+            double3 xformOp:translate = (0.46012, -4.71542, 0.61454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14349,7 +14349,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -3.74625, 0.35345)
+            double3 xformOp:translate = (0.46389, -3.89625, 0.35345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14435,7 +14435,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -3.82157, 0.35048)
+            double3 xformOp:translate = (0.45320, -3.97157, 0.35048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14507,7 +14507,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -3.89974, 0.35232)
+            double3 xformOp:translate = (0.46246, -4.04974, 0.35232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14614,7 +14614,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -3.96642, 0.35162)
+            double3 xformOp:translate = (0.45311, -4.11642, 0.35162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14693,7 +14693,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45659, -4.03668, 0.35078)
+            double3 xformOp:translate = (0.45659, -4.18668, 0.35078)
             quatf xformOp:orient = (0.675576, 0.269834, 0.225630, -0.647980)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14765,7 +14765,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46150, -4.12720, 0.35101)
+            double3 xformOp:translate = (0.46150, -4.27720, 0.35101)
             quatf xformOp:orient = (0.724627, 0.185061, -0.035626, -0.662871)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14872,7 +14872,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45613, -4.20400, 0.34914)
+            double3 xformOp:translate = (0.45613, -4.35400, 0.34914)
             quatf xformOp:orient = (0.722492, 0.201673, -0.003676, -0.661302)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -14958,7 +14958,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46012, -4.26542, 0.35454)
+            double3 xformOp:translate = (0.46012, -4.41542, 0.35454)
             quatf xformOp:orient = (-0.669763, -0.176987, -0.032553, 0.720440)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -15030,7 +15030,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46389, -4.34625, 0.35345)
+            double3 xformOp:translate = (0.46389, -4.49625, 0.35345)
             quatf xformOp:orient = (0.695701, 0.170785, -0.065728, -0.694631)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -15116,7 +15116,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45320, -4.42157, 0.35048)
+            double3 xformOp:translate = (0.45320, -4.57157, 0.35048)
             quatf xformOp:orient = (-0.660384, -0.189488, -0.106517, 0.718778)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -15188,7 +15188,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.46246, -4.49974, 0.35232)
+            double3 xformOp:translate = (0.46246, -4.64974, 0.35232)
             quatf xformOp:orient = (0.725794, 0.190787, -0.005749, -0.660901)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>
@@ -15295,7 +15295,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (0.45311, -4.56642, 0.35162)
+            double3 xformOp:translate = (0.45311, -4.71642, 0.35162)
             quatf xformOp:orient = (-0.681139, -0.212886, -0.133010, 0.687777)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/Alu>

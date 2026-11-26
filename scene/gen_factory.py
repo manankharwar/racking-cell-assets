@@ -391,7 +391,7 @@ for y in (1.75, 2.95):
     trolley(RACK_X, y)
     rack((RACK_X, y, HOOK_Z), hanger_to=RAIL_Z - 0.06 - HOOK_Z)
 k = 0
-for y in (-1.75, -2.95, -4.15):
+for y in (-2.0, -3.15, -4.3):
     trolley(RACK_X, y)
     k = rack((RACK_X, y, HOOK_Z), filled_rows=(0, 1, 2), hanger_to=RAIL_Z - 0.06 - HOOK_Z, start=k)
 trolley(1.65, YB, along="x")

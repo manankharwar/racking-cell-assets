@@ -6,6 +6,10 @@ Sheet-metal part models (USD) for a simulated anodizing racking cell (Isaac Sim 
 |---|---|---|
 | `u50`, `u70` | U-channel, two 40 mm walls, a 12 mm hanging hole at each end of each wall | 50 x 40, 70 x 50 |
 | `l50`, `l70` | L-bracket, one 40 mm wall with hanging holes, 10 mm mounting hole in the base | 50 x 36, 70 x 42 |
+| `hat60` | Hat channel: U-channel with outward bottom flanges and a slot in the base | 60 x 60 |
+| `notch62` | Bracket with a corner notch and an off-centre hole in the base | 62 x 44 |
+| `tab68` | Bracket whose wall overhangs the base on one side | 68 x 34 |
+| `slot64` | U-channel with a long slot through the base | 64 x 46 |
 
 Each part comes in two files:
 - `<part>.usda`: rigid body with mass and box colliders (3 mm aluminium), used when the part is loose or hanging.

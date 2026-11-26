@@ -74,6 +74,10 @@ MATS = {
  "LiqSeal":   ((0.30, 0.45, 0.52), 0.0, 0.02, None),
  "BlackAnod": ((0.04, 0.04, 0.05), 0.5, 0.3, None),
  "Label":     ((0.92, 0.92, 0.90), 0.0, 0.6, None),
+ "LiqWarm":   ((0.28, 0.46, 0.52), 0.0, 0.02, None),
+ "LiqBronze": ((0.20, 0.15, 0.07), 0.0, 0.03, None),
+ "LiqBlue":   ((0.04, 0.12, 0.45), 0.0, 0.03, None),
+ "BlueAnod":  ((0.06, 0.22, 0.62), 0.5, 0.3, None),
 }
 
 # ---------------------------------------------------------------- USDA writer
@@ -353,7 +357,7 @@ for x in (-1.9, -3.1):
     floor_line((x, -6.4), (x, 6.4), 0.1)
 w.box((-2.5, 0, 0.0008), (1.1, 12.8, 0.0016), "FloorGrn")
 # tank line perimeter
-for a, b in [((2.2, -6.3), (2.2, 7.6)), ((2.2, 7.6), (6.3, 7.6)), ((6.3, 7.6), (6.3, -6.3)), ((6.3, -6.3), (2.2, -6.3))]:
+for a, b in [((2.2, -6.3), (2.2, 8.2)), ((2.2, 8.2), (6.3, 8.2)), ((6.3, 8.2), (6.3, -6.3)), ((6.3, -6.3), (2.2, -6.3))]:
     floor_line(a, b, 0.1)
 w.close()
 
@@ -411,23 +415,82 @@ w.box((3.6, YB, FBZ + 0.05), (1.6, 0.065, 0.06), "Galv")
 k = rack((3.6, YB - 0.0, FBZ - 0.70), yaw=math.pi / 2, filled_rows=(0, 1), hanger_to=0.70 - 0.02, start=k)
 w.close()
 
-# ---- 6. anodize tank line ---------------------------------------------------
+# ---- signage: 5x7 block font built from small boxes (readable in renders, no textures needed) ----
+FONT = {
+ "A": ["01110","10001","10001","11111","10001","10001","10001"], "B": ["11110","10001","10001","11110","10001","10001","11110"],
+ "C": ["01110","10001","10000","10000","10000","10001","01110"], "D": ["11110","10001","10001","10001","10001","10001","11110"],
+ "E": ["11111","10000","10000","11110","10000","10000","11111"], "F": ["11111","10000","10000","11110","10000","10000","10000"],
+ "G": ["01110","10001","10000","10111","10001","10001","01111"], "H": ["10001","10001","10001","11111","10001","10001","10001"],
+ "I": ["01110","00100","00100","00100","00100","00100","01110"], "J": ["00111","00010","00010","00010","00010","10010","01100"],
+ "K": ["10001","10010","10100","11000","10100","10010","10001"], "L": ["10000","10000","10000","10000","10000","10000","11111"],
+ "M": ["10001","11011","10101","10101","10001","10001","10001"], "N": ["10001","10001","11001","10101","10011","10001","10001"],
+ "O": ["01110","10001","10001","10001","10001","10001","01110"], "P": ["11110","10001","10001","11110","10000","10000","10000"],
+ "Q": ["01110","10001","10001","10001","10101","10010","01101"], "R": ["11110","10001","10001","11110","10100","10010","10001"],
+ "S": ["01111","10000","10000","01110","00001","00001","11110"], "T": ["11111","00100","00100","00100","00100","00100","00100"],
+ "U": ["10001","10001","10001","10001","10001","10001","01110"], "V": ["10001","10001","10001","10001","10001","01010","00100"],
+ "W": ["10001","10001","10001","10101","10101","10101","01010"], "X": ["10001","10001","01010","00100","01010","10001","10001"],
+ "Y": ["10001","10001","01010","00100","00100","00100","00100"], "Z": ["11111","00001","00010","00100","01000","10000","11111"],
+ "0": ["01110","10001","10011","10101","11001","10001","01110"], "1": ["00100","01100","00100","00100","00100","00100","01110"],
+ "2": ["01110","10001","00001","00010","00100","01000","11111"], "3": ["11111","00010","00100","00010","00001","10001","01110"],
+ "4": ["00010","00110","01010","10010","11111","00010","00010"], "5": ["11111","10000","11110","00001","00001","10001","01110"],
+ "6": ["00110","01000","10000","11110","10001","10001","01110"], "7": ["11111","00001","00010","00100","01000","01000","01000"],
+ "8": ["01110","10001","10001","01110","10001","10001","01110"], "9": ["01110","10001","10001","01111","00001","00010","01100"],
+ "-": ["00000","00000","00000","11111","00000","00000","00000"], "/": ["00001","00001","00010","00100","01000","10000","10000"],
+ "+": ["00000","00100","00100","11111","00100","00100","00000"], ".": ["00000","00000","00000","00000","00000","01100","01100"],
+ " ": ["00000"] * 7,
+}
+
+def sign(lines, c, yaw=0.0, pix=0.011, board="CabDark", ink="Label"):
+    """Sign board whose readable face points along local -x (yaw rotates it about z)."""
+    nch = max(len(t) for t in lines)
+    W, H = nch * 6 * pix - pix, len(lines) * 9 * pix - 2 * pix
+    w.open("sign", c, qz(yaw), board)
+    w.box((0, 0, 0), (0.012, W + 4 * pix, H + 4 * pix))
+    w.open("ink", (0, 0, 0), None, ink)
+    for li, t in enumerate(lines):
+        off = (nch - len(t)) * 6 * pix / 2                       # centre each line
+        for ci, ch in enumerate(t.upper()):
+            g = FONT.get(ch, FONT[" "])
+            for r, row in enumerate(g):
+                col = 0
+                while col < 5:
+                    if row[col] == "1":
+                        e = col
+                        while e < 5 and row[e] == "1": e += 1
+                        y = W / 2 - off - (ci * 6 + (col + e) / 2) * pix
+                        z = H / 2 - (li * 9 + r + 0.5) * pix
+                        w.box((-0.008, y, z), (0.004, (e - col) * pix, pix))
+                        col = e
+                    else:
+                        col += 1
+    w.close()
+    w.close()
+
+# ---- 6. anodize tank line: the shop's process sequence --------------------
 TX0, TX1, TTOP = 2.95, 4.35, 1.15
-TANKS = [("soak clean", 0.8, "LiqClean", "PPGrey"), ("rinse", 0.6, "LiqRinse", "PPGrey"),
-         ("etch", 0.8, "LiqEtch", "PPGrey"), ("rinse", 0.6, "LiqRinse", "PPGrey"),
-         ("deox", 0.8, "LiqDeox", "PPGrey"), ("rinse", 0.6, "LiqRinse", "PPGrey"),
-         ("anodize A", 1.2, "LiqAnod", "PVCDark"), ("anodize B", 1.2, "LiqAnod", "PVCDark"),
-         ("rinse", 0.6, "LiqRinse", "PPGrey"), ("black dye", 0.8, "LiqDye", "PPBlue"),
-         ("rinse", 0.6, "LiqRinse", "PPGrey"), ("hot seal", 0.8, "LiqSeal", "PPBlue")]
+#        key          sign lines                              L     liquid       shell
+TANKS = [("degrease",  ["DEGREASE"],                           0.8, "LiqClean", "PPBlue"),
+         ("cold1",     ["COLD", "RINSE"],                      0.5, "LiqRinse", "PPGrey"),
+         ("caustic",   ["CAUSTIC", "SODA ETCH"],               0.8, "LiqEtch",  "PPBlue"),
+         ("cold2",     ["COLD", "RINSE"],                      0.5, "LiqRinse", "PPGrey"),
+         ("warm",      ["WARM", "RINSE"],                      0.5, "LiqWarm",  "PPGrey"),
+         ("deox",      ["DEOXIDISER"],                         0.8, "LiqDeox",  "PPBlue"),
+         ("cold3",     ["COLD", "RINSE"],                      0.5, "LiqRinse", "PPGrey"),
+         ("anodize",   ["ANODIZE", "SULFURIC ACID"],           1.3, "LiqAnod",  "PVCDark"),
+         ("cold4",     ["COLD", "RINSE"],                      0.5, "LiqRinse", "PPGrey"),
+         ("ecolour",   ["ELECTRO-", "LYTIC", "COLOUR"],        0.8, "LiqBronze", "PVCDark"),
+         ("dye1",      ["DYE BATH", "STAGE 1"],                0.7, "LiqBlue",  "PPBlue"),
+         ("dye2",      ["DYE BATH", "STAGE 2"],                0.7, "LiqDye",   "PPBlue"),
+         ("seal",      ["SEALANT"],                            0.8, "LiqSeal",  "PPBlue")]
 w.open("TankLine")
 y = -4.35
 TANK_Y = {}
-for name, L, liq, shell in TANKS:
+for step, (key, label, L, liq, shell) in enumerate(TANKS, 1):
     y0, y1 = y, y + L
     yc = (y0 + y1) / 2
-    TANK_Y.setdefault(name, []).append(yc)
+    TANK_Y[key] = yc
     wt = 0.04
-    w.open("tank", (0, 0, 0), None, shell)
+    w.open("tank_" + key, (0, 0, 0), None, shell)
     w.box(((TX0 + TX1) / 2, y0 + wt / 2, TTOP / 2), (TX1 - TX0, wt, TTOP))
     w.box(((TX0 + TX1) / 2, y1 - wt / 2, TTOP / 2), (TX1 - TX0, wt, TTOP))
     w.box((TX0 + wt / 2, yc, TTOP / 2), (wt, L, TTOP))
@@ -438,24 +501,28 @@ for name, L, liq, shell in TANKS:
         w.box((TX0 - 0.015, yc, zz), (0.03, L, 0.05))
     w.close()
     w.box(((TX0 + TX1) / 2, yc, TTOP - 0.12), (TX1 - TX0 - 0.08, L - 0.08, 0.02), liq)
-    # flight-bar saddles on both rims
-    for x in (TX0 - 0.03, TX1 + 0.03):
-        w.box((x, yc, TTOP + 0.12), (0.09, 0.14, 0.24), "Label" if "anod" not in name else "Copper")
-    # lip exhaust slot along the back rim
-    w.box((TX1 + 0.12, yc, TTOP + 0.05), (0.16, L - 0.06, 0.20), "Duct")
+    powered = key in ("anodize", "ecolour")
+    for x in (TX0 - 0.03, TX1 + 0.03):                                  # flight-bar saddles
+        w.box((x, yc, TTOP + 0.12), (0.09, 0.14, 0.24), "Copper" if powered else "Label")
+    w.box((TX1 + 0.12, yc, TTOP + 0.05), (0.16, L - 0.06, 0.20), "Duct")   # lip exhaust
     w.box((TX1 + 0.04, yc, TTOP + 0.05), (0.01, L - 0.12, 0.05), "FloorBlk")
     w.cyl((TX1 + 0.12, yc, (TTOP + 0.15 + 2.5) / 2), 0.055, 2.5 - TTOP - 0.15, "Duct")
-    # identification plate on the front
-    w.box((TX0 - 0.03, yc, 0.85), (0.005, min(0.4, L - 0.15), 0.14), "Label")
-    if "anod" in name:   # cathode bus bars + chiller coil drop
+    # process sign above the back rim, step number on the front
+    sign(label, (TX1 + 0.05, yc, 1.78), pix=0.011)
+    sign([f"{step:02d}"], (TX0 - 0.035, yc, 0.86), pix=0.016, board="Label", ink="FloorBlk")
+    if powered:          # bus bars + cooling coil
         for x in (TX0 + 0.08, TX1 - 0.08):
             w.box((x, yc, TTOP + 0.02), (0.05, L - 0.06, 0.012), "Copper")
         w.cyl((TX1 - 0.25, y0 + 0.15, TTOP - 0.2), 0.03, 0.5, "Galv")
-    if name == "rinse":  # overflow / spray pipe
+    if key.startswith("cold") or key == "warm":   # spray / overflow pipe
         w.cyl((TX0 + 0.05, yc, TTOP + 0.06), 0.015, L - 0.1, "PPGrey", axis="Y")
+    if key in ("warm", "seal", "degrease"):       # heater + temperature controller
+        w.box((TX1 - 0.12, y0 + 0.12, TTOP - 0.25), (0.05, 0.05, 0.5), "Galv")
+        w.box((TX0 - 0.06, y1 - 0.12, 1.05), (0.06, 0.12, 0.16), "CabDark")
+        w.box((TX0 - 0.091, y1 - 0.12, 1.08), (0.002, 0.08, 0.05), "Screen")
     y = y1 + 0.05
 LINE_END = y
-# front operator platform with grating + handrail at the back
+# front operator platform with grating + handrail
 w.box((2.6, (-4.35 + LINE_END) / 2, 0.15), (0.6, LINE_END + 4.35, 0.3), "Grating")
 for yy in [-4.3 + 1.0 * i for i in range(int((LINE_END + 4.3) / 1.0) + 1)]:
     w.box((2.32, yy, 0.75), (0.04, 0.04, 0.9), "Yellow")
@@ -467,18 +534,18 @@ w.cyl((TX1 + 0.12, LINE_END + 0.35, 3.9), 0.22, 2.6, "Duct")
 w.box((TX1 + 0.12, LINE_END + 0.2, 2.6), (0.32, 0.5, 0.26), "Duct")
 w.close()
 
-# ---- 7. gantry hoist with a load lifting out of anodize B -------------------
+# ---- 7. gantry hoist lifting a load out of the anodize tank ------------------
 w.open("Hoist")
 HZ = 3.35
 for x in (TX0 - 0.35, TX1 + 0.55):
     w.box((x, (-4.6 + LINE_END + 0.3) / 2, HZ), (0.14, LINE_END + 4.9, 0.22), "Yellow")
     for yy in (-4.6, (LINE_END - 4.6) / 2, LINE_END + 0.3):
         w.box((x, yy, HZ / 2), (0.16, 0.16, HZ), "Yellow")
-yb = TANK_Y["anodize B"][0]
+yb = TANK_Y["anodize"]
 w.box(((TX0 + TX1) / 2 + 0.1, yb, HZ + 0.2), (TX1 - TX0 + 1.05, 0.22, 0.22), "Yellow")   # bridge
 w.box(((TX0 + TX1) / 2, yb, HZ - 0.02), (0.7, 0.5, 0.35), "Yellow")                        # carriage + hoist
 w.box(((TX0 + TX1) / 2, yb, HZ - 0.2), (0.3, 0.28, 0.08), "CabDark")
-LFT = 2.05                                                                                  # flight bar height (lifting)
+LFT = 2.05
 for dx in (-0.6, 0.6):
     w.cyl(((TX0 + TX1) / 2 + dx, yb, (HZ - 0.2 + LFT) / 2), 0.008, HZ - 0.2 - LFT, "Steel")
     w.box(((TX0 + TX1) / 2 + dx, yb, LFT + 0.08), (0.06, 0.08, 0.1), "Yellow")
@@ -487,26 +554,82 @@ k = rack(((TX0 + TX1) / 2, yb, LFT - 0.70), yaw=math.pi / 2, filled_rows=(0, 1, 
          parts_mat="Alu")
 w.close()
 
-# loads sitting in tanks: flight bar on the saddles, rack submerged (only the hanger shows)
+# loads sitting in tanks: flight bar on the saddles, rack submerged
 w.open("LoadsInTanks")
-for nm in ("anodize A", "black dye", "etch"):
-    yc = TANK_Y[nm][0]
+for nm in ("degrease", "ecolour", "dye1"):
+    yc = TANK_Y[nm]
     w.box(((TX0 + TX1) / 2, yc, TTOP + 0.30), (1.95, 0.06, 0.10), "Copper")
     rack(((TX0 + TX1) / 2, yc, TTOP + 0.30 - 0.65), yaw=math.pi / 2, hanger_to=0.63)
 w.close()
 
-# ---- 8. utilities: rectifiers, bus runs, chiller, line control ----------------
+# ---- 8. coating thickness check station (after the post-anodize rinse) -------
+w.open("ThicknessCheck")
+qy_ = TANK_Y["cold4"]
+w.box((1.95, qy_, 0.88), (0.5, 0.6, 0.03), "BlackAnod")
+for sx in (-1, 1):
+    for sy in (-1, 1): w.box((1.95 + sx * 0.22, qy_ + sy * 0.27, 0.43), (0.04, 0.04, 0.86), "Alu")
+w.box((1.95, qy_ + 0.12, 0.94), (0.14, 0.09, 0.07), "Cabinet")                 # eddy-current gauge
+w.box((1.88, qy_ + 0.12, 0.955), (0.002, 0.06, 0.035), "Screen")
+w.cyl((1.95, qy_ - 0.06, 0.92), 0.008, 0.08, "CabDark")                        # probe
+part("u70", (1.97, qy_ - 0.14, 0.895), qz(0.4))
+sign(["COATING", "THICKNESS", "CHECK"], (2.18, qy_, 1.42), pix=0.012)
+w.box((2.20, qy_, 1.12), (0.03, 0.03, 0.5), "Galv")
+w.close()
+
+# ---- 9. drying rack, unrack + inspect, pack + dispatch ------------------------
+w.open("Finishing")
+dy_ = LINE_END + 1.0
+FB = 1.95
+for x in (2.75, 4.45):
+    for d in (-0.35, 0.35):
+        w.box((x, dy_ + d, FB / 2), (0.08, 0.08, FB), "Yellow")
+    w.box((x, dy_, FB - 0.03), (0.10, 0.80, 0.06), "Yellow")
+w.box((3.6, dy_, FB + 0.05), (1.95, 0.06, 0.10), "Copper")
+k = rack((3.6, dy_, FB - 0.70), yaw=math.pi / 2, filled_rows=(0, 1, 2), hanger_to=0.68, start=k, parts_mat="BlueAnod")
+w.box((3.6, dy_, 0.01), (1.6, 0.5, 0.02), "FloorBlk")                          # drip tray
+sign(["DRYING RACK"], (2.68, dy_, 2.25), pix=0.013)
+w.box((2.75, dy_, 2.08), (0.03, 0.03, 0.2), "Yellow")
+# unrack + inspect bench
+ox, oy = 2.45, LINE_END + 2.15
+w.box((ox, oy, 0.86), (1.4, 0.7, 0.04), "BlackAnod")
+for sx in (-1, 1):
+    for sy in (-1, 1): w.box((ox + sx * 0.65, oy + sy * 0.3, 0.42), (0.05, 0.05, 0.84), "Alu")
+w.box((ox, oy + 0.33, 1.3), (1.4, 0.04, 0.85), "Galv")
+w.cyl((ox, oy + 0.15, 1.75), 0.02, 1.2, "Screen", axis="X")                   # task light
+for i in range(8):
+    part(FILL[i % 8], (ox - 0.5 + 0.14 * i, oy - 0.12, 0.88), qz(0.3 * i), "BlueAnod")
+w.box((ox + 0.45, oy + 0.12, 0.92), (0.14, 0.09, 0.07), "Cabinet")
+sign(["UNRACK", "+ INSPECT"], (ox - 0.75, oy, 1.55), pix=0.012)
+# packing + dispatch pallet with labelled cartons
+px, py = 4.6, LINE_END + 1.95
+pallet(px, py, math.pi / 2)
+for dx in (-0.25, 0.25):
+    for dy in (-0.3, 0.3):
+        w.box((px + dx, py + dy, 0.33), (0.46, 0.56, 0.38), "Card")
+        w.box((px + dx - 0.231, py + dy, 0.40), (0.002, 0.2, 0.12), "Label")
+w.box((px - 1.05, py, 0.43), (0.6, 0.9, 0.04), "Wood")                         # pack table
+for sx in (-1, 1):
+    for sy in (-1, 1): w.box((px - 1.05 + sx * 0.27, py + sy * 0.42, 0.21), (0.04, 0.04, 0.42), "Alu")
+w.box((px - 1.05, py + 0.1, 0.55), (0.4, 0.3, 0.2), "Card")
+sign(["PACK +", "DISPATCH"], (px - 0.55, py + 0.65, 1.6), yaw=math.pi / 2, pix=0.012)
+w.box((px - 0.55, py + 0.67, 0.75), (0.04, 0.04, 1.5), "Galv")
+w.close()
+
+# ---- 10. utilities: rectifiers, bus runs, chiller, line control ---------------
 w.open("Utilities")
-for i, yy in enumerate(TANK_Y["anodize A"] + TANK_Y["anodize B"]):
+for yy in (TANK_Y["anodize"], TANK_Y["ecolour"]):
     w.box((5.45, yy, 0.85), (0.7, 0.8, 1.7), "Cabinet")
     w.box((5.45 - 0.351, yy, 1.35), (0.005, 0.3, 0.2), "Screen")
     w.box((5.45 - 0.351, yy - 0.25, 1.0), (0.005, 0.12, 0.12), "CabDark")
     for dz in (0.0, 0.08):
         w.box(((TX1 + 5.10) / 2, yy + 0.25, 1.85 + dz), (5.10 - TX1, 0.06, 0.012), "Copper")
     w.box((5.07, yy + 0.25, 1.53), (0.06, 0.06, 0.66), "Copper")
+sign(["RECTIFIER"], (5.09, TANK_Y["anodize"], 1.9), pix=0.011)
+sign(["COLOUR PSU"], (5.09, TANK_Y["ecolour"], 1.9), pix=0.011)
 w.box((5.6, -3.4, 0.9), (1.1, 1.6, 1.8), "Cabinet")                     # chiller
 for dy in (-0.4, 0.4):
     w.cyl((5.6, -3.4 + dy, 1.85), 0.3, 0.1, "CabDark")
+sign(["CHILLER"], (5.04, -3.4, 1.4), pix=0.012)
 for yy in (-2.2, -1.9):
     w.cyl((4.95, yy, 0.4), 0.04, 1.2, "PVCDark", axis="X")
 w.cyl((5.7, 4.0, 1.0), 0.45, 2.0, "PPGrey")                              # DI water tank
@@ -514,7 +637,7 @@ w.box((2.5, -5.9, 0.9), (0.5, 0.3, 1.8), "Cabinet")                       # line
 w.box((2.5 - 0.251, -5.9, 1.4), (0.005, 0.24, 0.18), "Screen")
 w.close()
 
-# ---- 9. incoming: skids of machined parts, tote flow rack to the cell ---------
+# ---- 11. incoming: skids of machined parts, tote flow rack to the cell ---------
 w.open("Incoming")
 pallet(-4.2, 2.4)
 for i, (dx, dy) in enumerate([(-0.3, -0.25), (0.3, -0.25), (-0.3, 0.25), (0.3, 0.25)]):
@@ -525,7 +648,8 @@ pallet(-4.2, 3.8)
 for dx in (-0.3, 0.3):
     for dy in (-0.25, 0.25):
         w.box((-4.2 + dx, 3.8 + dy, 0.40), (0.56, 0.46, 0.52), "Card")
-# gravity flow rack feeding totes to the tote window
+w.box((-3.45, 3.1, 0.9), (0.04, 0.04, 1.8), "Galv")
+sign(["RECEIVING", "RAW PARTS"], (-3.43, 3.1, 1.75), yaw=math.pi, pix=0.014)
 w.open("flowrack", (-0.25, 1.75, 0), None, "Alu")
 for sx in (-1, 1):
     for sy in (-1, 1):
@@ -536,29 +660,20 @@ w.close()
 tote(-0.45, 1.55, 0.66, "ToteGrey", yaw=math.pi / 2)
 tote(-0.05, 1.55, 0.66, "ToteGrey", yaw=math.pi / 2, fill=False)
 tote(-0.25, 1.95, 1.06, "ToteBlue", yaw=math.pi / 2)
-# pallet jack
 w.open("jack", (-4.2, 1.1, 0), qz(0.2), "Yellow")
-for s in (1, -1): w.box((0.5, s * 0.17, 0.05), (1.1, 0.16, 0.05))
+for s_ in (1, -1): w.box((0.5, s_ * 0.17, 0.05), (1.1, 0.16, 0.05))
 w.box((-0.1, 0, 0.25), (0.25, 0.5, 0.4))
 w.box((-0.3, 0, 0.75), (0.04, 0.04, 1.0), "Steel", q=qy(-0.35))
 w.close()
 w.close()
 
-# ---- 10. outbound: unrack / QC bench, finished black-anodised parts ------------
-w.open("Outbound")
-ox, oy = 3.6, LINE_END + 1.1
-w.box((ox, oy, 0.43), (1.6, 0.7, 0.04), "BlackAnod")
-for sx in (-1, 1):
-    for sy in (-1, 1): w.box((ox + sx * 0.75, oy + sy * 0.3, 0.21), (0.05, 0.05, 0.42), "Alu")
-w.box((ox, oy + 0.32, 0.9), (1.6, 0.04, 0.9), "Galv")
-w.cyl((ox, oy + 0.15, 1.45), 0.02, 1.4, "Screen", axis="X")      # task light
-for i in range(8):
-    t = FILL[i % 8]
-    part(t, (ox - 0.6 + 0.16 * i, oy - 0.1, 0.45), qz(0.3 * i), "BlackAnod")
-pallet(ox + 1.6, oy + 0.2, math.pi / 2)
-for dx in (-0.25, 0.25):
-    for dy in (-0.3, 0.3):
-        tote(ox + 1.6 + dx, oy + 0.2 + dy, 0.145, "ToteGrey", fill=False, yaw=math.pi / 2)
+# ---- 12. cell + rail signage ------------------------------------------------
+w.open("Signs")
+sign(["ROBOT RACKING CELL"], (FX0 - 0.05, 0.05, 2.32), pix=0.016, board="Yellow", ink="FloorBlk")
+sign(["EMPTY RACKS IN"], (RACK_X - 0.06, 2.1, 2.75), pix=0.012)
+sign(["FULL RACKS TO LINE"], (RACK_X - 0.06, -3.6, 2.75), pix=0.012)
+sign(["LINE LOAD STATION"], (2.68, YB, 2.25), pix=0.012)
+w.box((2.75, YB, 2.08), (0.03, 0.03, 0.2), "Yellow")
 w.close()
 
 out = os.path.join(HERE, "anodize_shop.usda")

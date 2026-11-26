@@ -41,10 +41,11 @@ MATS = {
  "Ti":        ((0.56, 0.58, 0.61), 0.9, 0.32, None),
  "Alu":       ((0.80, 0.82, 0.85), 0.6, 0.35, None),
  "Steel":     ((0.16, 0.17, 0.18), 0.6, 0.45, None),
- "Galv":      ((0.68, 0.70, 0.72), 0.85, 0.38, None),
+ "Galv":      ((0.50, 0.52, 0.55), 0.75, 0.42, None),
  "Yellow":    ((0.95, 0.72, 0.04), 0.15, 0.45, None),
  "FenceBlk":  ((0.05, 0.05, 0.06), 0.3, 0.55, None),
- "PPGrey":    ((0.70, 0.72, 0.74), 0.0, 0.55, None),
+ "PPGrey":    ((0.58, 0.60, 0.62), 0.0, 0.62, None),
+ "Duct":      ((0.45, 0.47, 0.50), 0.6, 0.5, None),
  "PPBlue":    ((0.20, 0.36, 0.55), 0.0, 0.5, None),
  "PVCDark":   ((0.17, 0.18, 0.21), 0.0, 0.45, None),
  "Copper":    ((0.86, 0.47, 0.27), 1.0, 0.28, None),
@@ -64,13 +65,13 @@ MATS = {
  "LightRed":  ((0.38, 0.03, 0.03), 0.0, 0.3, None),
  "Screen":    ((0.05, 0.12, 0.22), 0.0, 0.2, (0.25, 0.55, 0.9)),
  "Curtain":   ((0.95, 0.75, 0.05), 0.1, 0.4, None),
- "LiqRinse":  ((0.50, 0.70, 0.80), 0.0, 0.04, None),
- "LiqClean":  ((0.62, 0.66, 0.44), 0.0, 0.05, None),
+ "LiqRinse":  ((0.22, 0.42, 0.50), 0.0, 0.02, None),
+ "LiqClean":  ((0.45, 0.48, 0.28), 0.0, 0.04, None),
  "LiqEtch":   ((0.50, 0.52, 0.50), 0.0, 0.06, None),
  "LiqDeox":   ((0.70, 0.58, 0.32), 0.0, 0.05, None),
  "LiqAnod":   ((0.10, 0.22, 0.25), 0.0, 0.03, None),
  "LiqDye":    ((0.02, 0.02, 0.03), 0.0, 0.04, None),
- "LiqSeal":   ((0.62, 0.70, 0.74), 0.0, 0.04, None),
+ "LiqSeal":   ((0.30, 0.45, 0.52), 0.0, 0.02, None),
  "BlackAnod": ((0.04, 0.04, 0.05), 0.5, 0.3, None),
  "Label":     ((0.92, 0.92, 0.90), 0.0, 0.6, None),
 }
@@ -441,9 +442,9 @@ for name, L, liq, shell in TANKS:
     for x in (TX0 - 0.03, TX1 + 0.03):
         w.box((x, yc, TTOP + 0.12), (0.09, 0.14, 0.24), "Label" if "anod" not in name else "Copper")
     # lip exhaust slot along the back rim
-    w.box((TX1 + 0.12, yc, TTOP + 0.05), (0.16, L - 0.06, 0.20), "PPGrey")
+    w.box((TX1 + 0.12, yc, TTOP + 0.05), (0.16, L - 0.06, 0.20), "Duct")
     w.box((TX1 + 0.04, yc, TTOP + 0.05), (0.01, L - 0.12, 0.05), "FloorBlk")
-    w.cyl((TX1 + 0.12, yc, (TTOP + 0.15 + 2.55) / 2), 0.07, 2.55 - TTOP - 0.15, "PPGrey")
+    w.cyl((TX1 + 0.12, yc, (TTOP + 0.15 + 2.5) / 2), 0.055, 2.5 - TTOP - 0.15, "Duct")
     # identification plate on the front
     w.box((TX0 - 0.03, yc, 0.85), (0.005, min(0.4, L - 0.15), 0.14), "Label")
     if "anod" in name:   # cathode bus bars + chiller coil drop
@@ -461,9 +462,9 @@ for yy in [-4.3 + 1.0 * i for i in range(int((LINE_END + 4.3) / 1.0) + 1)]:
 w.box((2.32, (-4.35 + LINE_END) / 2, 1.2), (0.05, LINE_END + 4.35, 0.05), "Yellow")
 w.box((2.32, (-4.35 + LINE_END) / 2, 0.75), (0.04, LINE_END + 4.35, 0.04), "Yellow")
 # exhaust header and riser
-w.box((TX1 + 0.12, (-4.35 + LINE_END) / 2, 2.62), (0.45, LINE_END + 4.35, 0.32), "Galv")
-w.cyl((TX1 + 0.12, LINE_END + 0.4, 3.9), 0.28, 2.6, "Galv")
-w.box((TX1 + 0.12, LINE_END + 0.2, 2.62), (0.45, 0.6, 0.32), "Galv")
+w.box((TX1 + 0.12, (-4.35 + LINE_END) / 2, 2.6), (0.32, LINE_END + 4.35, 0.26), "Duct")
+w.cyl((TX1 + 0.12, LINE_END + 0.35, 3.9), 0.22, 2.6, "Duct")
+w.box((TX1 + 0.12, LINE_END + 0.2, 2.6), (0.32, 0.5, 0.26), "Duct")
 w.close()
 
 # ---- 7. gantry hoist with a load lifting out of anodize B -------------------

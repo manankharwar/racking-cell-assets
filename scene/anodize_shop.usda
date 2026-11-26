@@ -51,9 +51,9 @@ def Xform "Factory"
             def Shader "S"
             {
                 uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.68, 0.7, 0.72)
-                float inputs:metallic = 0.85
-                float inputs:roughness = 0.38
+                color3f inputs:diffuseColor = (0.5, 0.52, 0.55)
+                float inputs:metallic = 0.75
+                float inputs:roughness = 0.42
                 token outputs:surface
             }
         }
@@ -87,9 +87,21 @@ def Xform "Factory"
             def Shader "S"
             {
                 uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.7, 0.72, 0.74)
+                color3f inputs:diffuseColor = (0.58, 0.6, 0.62)
                 float inputs:metallic = 0.0
-                float inputs:roughness = 0.55
+                float inputs:roughness = 0.62
+                token outputs:surface
+            }
+        }
+        def Material "Duct"
+        {
+            token outputs:surface.connect = </Factory/Looks/Duct/S.outputs:surface>
+            def Shader "S"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.45, 0.47, 0.5)
+                float inputs:metallic = 0.6
+                float inputs:roughness = 0.5
                 token outputs:surface
             }
         }
@@ -329,9 +341,9 @@ def Xform "Factory"
             def Shader "S"
             {
                 uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.5, 0.7, 0.8)
+                color3f inputs:diffuseColor = (0.22, 0.42, 0.5)
                 float inputs:metallic = 0.0
-                float inputs:roughness = 0.04
+                float inputs:roughness = 0.02
                 token outputs:surface
             }
         }
@@ -341,9 +353,9 @@ def Xform "Factory"
             def Shader "S"
             {
                 uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.62, 0.66, 0.44)
+                color3f inputs:diffuseColor = (0.45, 0.48, 0.28)
                 float inputs:metallic = 0.0
-                float inputs:roughness = 0.05
+                float inputs:roughness = 0.04
                 token outputs:surface
             }
         }
@@ -401,9 +413,9 @@ def Xform "Factory"
             def Shader "S"
             {
                 uniform token info:id = "UsdPreviewSurface"
-                color3f inputs:diffuseColor = (0.62, 0.7, 0.74)
+                color3f inputs:diffuseColor = (0.3, 0.45, 0.52)
                 float inputs:metallic = 0.0
-                float inputs:roughness = 0.04
+                float inputs:roughness = 0.02
                 token outputs:surface
             }
         }
@@ -452,7 +464,7 @@ def Xform "Factory"
             uniform token axis = "Z"
             double3 xformOp:translate = (-0.19000, -0.19000, 0.03000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
             rel material:binding = </Factory/Looks/Galv>
         }
         def Cylinder "c_4" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -462,7 +474,7 @@ def Xform "Factory"
             uniform token axis = "Z"
             double3 xformOp:translate = (-0.19000, 0.19000, 0.03000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
             rel material:binding = </Factory/Looks/Galv>
         }
         def Cylinder "c_5" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -472,7 +484,7 @@ def Xform "Factory"
             uniform token axis = "Z"
             double3 xformOp:translate = (0.19000, -0.19000, 0.03000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
             rel material:binding = </Factory/Looks/Galv>
         }
         def Cylinder "c_6" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -482,7 +494,7 @@ def Xform "Factory"
             uniform token axis = "Z"
             double3 xformOp:translate = (0.19000, 0.19000, 0.03000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
             rel material:binding = </Factory/Looks/Galv>
         }
         def Xform "table_7" (
@@ -2752,7 +2764,7 @@ def Xform "Factory"
             uniform token axis = "Z"
             double3 xformOp:translate = (1.10000, 1.10000, 2.20000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
             rel material:binding = </Factory/Looks/Galv>
         }
         def Cylinder "c_317" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -2801,7 +2813,7 @@ def Xform "Factory"
             double3 xformOp:translate = (-1.35000, 0.75000, 0.55000)
             float3 xformOp:scale = (0.08000, 0.08000, 1.10000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
             rel material:binding = </Factory/Looks/Galv>
         }
         def Cube "b_322" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -18967,7 +18979,7 @@ def Xform "Factory"
             double3 xformOp:translate = (3.60000, -5.10000, 2.00000)
             float3 xformOp:scale = (1.60000, 0.06500, 0.06000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
             rel material:binding = </Factory/Looks/Galv>
         }
         def Xform "rack_2527" (
@@ -21506,7 +21518,7 @@ def Xform "Factory"
             double3 xformOp:translate = (3.65000, -3.95000, 1.03000)
             float3 xformOp:scale = (1.32000, 0.72000, 0.02000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.62, 0.66, 0.44)]
+            color3f[] primvars:displayColor = [(0.45, 0.48, 0.28)]
             rel material:binding = </Factory/Looks/LiqClean>
         }
         def Cube "b_2877" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -21533,8 +21545,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, -3.95000, 1.20000)
             float3 xformOp:scale = (0.16000, 0.74000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2880" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -21547,13 +21559,13 @@ def Xform "Factory"
         }
         def Cylinder "c_2881" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, -3.95000, 1.92500)
+            double3 xformOp:translate = (4.47000, -3.95000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2882" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -21634,7 +21646,7 @@ def Xform "Factory"
             double3 xformOp:translate = (3.65000, -3.20000, 1.03000)
             float3 xformOp:scale = (1.32000, 0.52000, 0.02000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.5, 0.7, 0.8)]
+            color3f[] primvars:displayColor = [(0.22, 0.42, 0.5)]
             rel material:binding = </Factory/Looks/LiqRinse>
         }
         def Cube "b_2893" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -21661,8 +21673,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, -3.20000, 1.20000)
             float3 xformOp:scale = (0.16000, 0.54000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2896" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -21675,13 +21687,13 @@ def Xform "Factory"
         }
         def Cylinder "c_2897" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, -3.20000, 1.92500)
+            double3 xformOp:translate = (4.47000, -3.20000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2898" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -21699,7 +21711,7 @@ def Xform "Factory"
             uniform token axis = "Y"
             double3 xformOp:translate = (3.00000, -3.20000, 1.21000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
+            color3f[] primvars:displayColor = [(0.58, 0.6, 0.62)]
             rel material:binding = </Factory/Looks/PPGrey>
         }
         def Xform "tank_2900" (
@@ -21799,8 +21811,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, -2.45000, 1.20000)
             float3 xformOp:scale = (0.16000, 0.74000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2913" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -21813,13 +21825,13 @@ def Xform "Factory"
         }
         def Cylinder "c_2914" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, -2.45000, 1.92500)
+            double3 xformOp:translate = (4.47000, -2.45000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2915" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -21900,7 +21912,7 @@ def Xform "Factory"
             double3 xformOp:translate = (3.65000, -1.70000, 1.03000)
             float3 xformOp:scale = (1.32000, 0.52000, 0.02000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.5, 0.7, 0.8)]
+            color3f[] primvars:displayColor = [(0.22, 0.42, 0.5)]
             rel material:binding = </Factory/Looks/LiqRinse>
         }
         def Cube "b_2926" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -21927,8 +21939,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, -1.70000, 1.20000)
             float3 xformOp:scale = (0.16000, 0.54000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2929" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -21941,13 +21953,13 @@ def Xform "Factory"
         }
         def Cylinder "c_2930" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, -1.70000, 1.92500)
+            double3 xformOp:translate = (4.47000, -1.70000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2931" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -21965,7 +21977,7 @@ def Xform "Factory"
             uniform token axis = "Y"
             double3 xformOp:translate = (3.00000, -1.70000, 1.21000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
+            color3f[] primvars:displayColor = [(0.58, 0.6, 0.62)]
             rel material:binding = </Factory/Looks/PPGrey>
         }
         def Xform "tank_2933" (
@@ -22065,8 +22077,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, -0.95000, 1.20000)
             float3 xformOp:scale = (0.16000, 0.74000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2946" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22079,13 +22091,13 @@ def Xform "Factory"
         }
         def Cylinder "c_2947" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, -0.95000, 1.92500)
+            double3 xformOp:translate = (4.47000, -0.95000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2948" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22166,7 +22178,7 @@ def Xform "Factory"
             double3 xformOp:translate = (3.65000, -0.20000, 1.03000)
             float3 xformOp:scale = (1.32000, 0.52000, 0.02000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.5, 0.7, 0.8)]
+            color3f[] primvars:displayColor = [(0.22, 0.42, 0.5)]
             rel material:binding = </Factory/Looks/LiqRinse>
         }
         def Cube "b_2959" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -22193,8 +22205,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, -0.20000, 1.20000)
             float3 xformOp:scale = (0.16000, 0.54000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2962" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22207,13 +22219,13 @@ def Xform "Factory"
         }
         def Cylinder "c_2963" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, -0.20000, 1.92500)
+            double3 xformOp:translate = (4.47000, -0.20000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2964" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22231,7 +22243,7 @@ def Xform "Factory"
             uniform token axis = "Y"
             double3 xformOp:translate = (3.00000, -0.20000, 1.21000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
+            color3f[] primvars:displayColor = [(0.58, 0.6, 0.62)]
             rel material:binding = </Factory/Looks/PPGrey>
         }
         def Xform "tank_2966" (
@@ -22331,8 +22343,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, 0.75000, 1.20000)
             float3 xformOp:scale = (0.16000, 1.14000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2979" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22345,13 +22357,13 @@ def Xform "Factory"
         }
         def Cylinder "c_2980" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, 0.75000, 1.92500)
+            double3 xformOp:translate = (4.47000, 0.75000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2981" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22387,7 +22399,7 @@ def Xform "Factory"
             uniform token axis = "Z"
             double3 xformOp:translate = (4.10000, 0.30000, 0.95000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
             rel material:binding = </Factory/Looks/Galv>
         }
         def Xform "tank_2985" (
@@ -22487,8 +22499,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, 2.00000, 1.20000)
             float3 xformOp:scale = (0.16000, 1.14000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_2998" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22501,13 +22513,13 @@ def Xform "Factory"
         }
         def Cylinder "c_2999" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, 2.00000, 1.92500)
+            double3 xformOp:translate = (4.47000, 2.00000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_3000" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22543,7 +22555,7 @@ def Xform "Factory"
             uniform token axis = "Z"
             double3 xformOp:translate = (4.10000, 1.55000, 0.95000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
             rel material:binding = </Factory/Looks/Galv>
         }
         def Xform "tank_3004" (
@@ -22616,7 +22628,7 @@ def Xform "Factory"
             double3 xformOp:translate = (3.65000, 2.95000, 1.03000)
             float3 xformOp:scale = (1.32000, 0.52000, 0.02000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.5, 0.7, 0.8)]
+            color3f[] primvars:displayColor = [(0.22, 0.42, 0.5)]
             rel material:binding = </Factory/Looks/LiqRinse>
         }
         def Cube "b_3014" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -22643,8 +22655,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, 2.95000, 1.20000)
             float3 xformOp:scale = (0.16000, 0.54000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_3017" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22657,13 +22669,13 @@ def Xform "Factory"
         }
         def Cylinder "c_3018" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, 2.95000, 1.92500)
+            double3 xformOp:translate = (4.47000, 2.95000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_3019" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22681,7 +22693,7 @@ def Xform "Factory"
             uniform token axis = "Y"
             double3 xformOp:translate = (3.00000, 2.95000, 1.21000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
+            color3f[] primvars:displayColor = [(0.58, 0.6, 0.62)]
             rel material:binding = </Factory/Looks/PPGrey>
         }
         def Xform "tank_3021" (
@@ -22781,8 +22793,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, 3.70000, 1.20000)
             float3 xformOp:scale = (0.16000, 0.74000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_3034" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22795,13 +22807,13 @@ def Xform "Factory"
         }
         def Cylinder "c_3035" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, 3.70000, 1.92500)
+            double3 xformOp:translate = (4.47000, 3.70000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_3036" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22882,7 +22894,7 @@ def Xform "Factory"
             double3 xformOp:translate = (3.65000, 4.45000, 1.03000)
             float3 xformOp:scale = (1.32000, 0.52000, 0.02000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.5, 0.7, 0.8)]
+            color3f[] primvars:displayColor = [(0.22, 0.42, 0.5)]
             rel material:binding = </Factory/Looks/LiqRinse>
         }
         def Cube "b_3047" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -22909,8 +22921,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, 4.45000, 1.20000)
             float3 xformOp:scale = (0.16000, 0.54000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_3050" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22923,13 +22935,13 @@ def Xform "Factory"
         }
         def Cylinder "c_3051" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, 4.45000, 1.92500)
+            double3 xformOp:translate = (4.47000, 4.45000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_3052" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -22947,7 +22959,7 @@ def Xform "Factory"
             uniform token axis = "Y"
             double3 xformOp:translate = (3.00000, 4.45000, 1.21000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
+            color3f[] primvars:displayColor = [(0.58, 0.6, 0.62)]
             rel material:binding = </Factory/Looks/PPGrey>
         }
         def Xform "tank_3054" (
@@ -23020,7 +23032,7 @@ def Xform "Factory"
             double3 xformOp:translate = (3.65000, 5.20000, 1.03000)
             float3 xformOp:scale = (1.32000, 0.72000, 0.02000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.62, 0.7, 0.74)]
+            color3f[] primvars:displayColor = [(0.3, 0.45, 0.52)]
             rel material:binding = </Factory/Looks/LiqSeal>
         }
         def Cube "b_3064" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -23047,8 +23059,8 @@ def Xform "Factory"
             double3 xformOp:translate = (4.47000, 5.20000, 1.20000)
             float3 xformOp:scale = (0.16000, 0.74000, 0.20000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_3067" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -23061,13 +23073,13 @@ def Xform "Factory"
         }
         def Cylinder "c_3068" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.07
-            double height = 1.25
+            double radius = 0.055
+            double height = 1.2000000000000002
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, 5.20000, 1.92500)
+            double3 xformOp:translate = (4.47000, 5.20000, 1.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
-            rel material:binding = </Factory/Looks/PPGrey>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_3069" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
@@ -23198,30 +23210,30 @@ def Xform "Factory"
         def Cube "b_3083" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (4.47000, 0.65000, 2.62000)
-            float3 xformOp:scale = (0.45000, 10.00000, 0.32000)
+            double3 xformOp:translate = (4.47000, 0.65000, 2.60000)
+            float3 xformOp:scale = (0.32000, 10.00000, 0.26000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
-            rel material:binding = </Factory/Looks/Galv>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cylinder "c_3084" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
-            double radius = 0.28
+            double radius = 0.22
             double height = 2.6
             uniform token axis = "Z"
-            double3 xformOp:translate = (4.47000, 6.05000, 3.90000)
+            double3 xformOp:translate = (4.47000, 6.00000, 3.90000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
-            rel material:binding = </Factory/Looks/Galv>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
         def Cube "b_3085" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (4.47000, 5.85000, 2.62000)
-            float3 xformOp:scale = (0.45000, 0.60000, 0.32000)
+            double3 xformOp:translate = (4.47000, 5.85000, 2.60000)
+            float3 xformOp:scale = (0.32000, 0.50000, 0.26000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
-            rel material:binding = </Factory/Looks/Galv>
+            color3f[] primvars:displayColor = [(0.45, 0.47, 0.5)]
+            rel material:binding = </Factory/Looks/Duct>
         }
     }
     def Xform "Hoist_3086"
@@ -28315,7 +28327,7 @@ def Xform "Factory"
             uniform token axis = "Z"
             double3 xformOp:translate = (5.70000, 4.00000, 1.00000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
-            color3f[] primvars:displayColor = [(0.7, 0.72, 0.74)]
+            color3f[] primvars:displayColor = [(0.58, 0.6, 0.62)]
             rel material:binding = </Factory/Looks/PPGrey>
         }
         def Cube "b_3770" (prepend apiSchemas = ["MaterialBindingAPI"])
@@ -35233,7 +35245,7 @@ def Xform "Factory"
             double3 xformOp:translate = (3.60000, 7.07000, 0.90000)
             float3 xformOp:scale = (1.60000, 0.04000, 0.90000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-            color3f[] primvars:displayColor = [(0.68, 0.7, 0.72)]
+            color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
             rel material:binding = </Factory/Looks/Galv>
         }
         def Cylinder "c_4730" (prepend apiSchemas = ["MaterialBindingAPI"])

@@ -1,0 +1,165 @@
+#usda 1.0
+(
+    defaultPrim = "Part"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Part" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
+)
+{
+    float physics:mass = 0.0434
+    float physxRigidBody:sleepThreshold = 0.00005
+    int physxRigidBody:solverPositionIterationCount = 16
+    float physxRigidBody:maxDepenetrationVelocity = 0.5
+    def Cube "b0" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (0.00000, 0.00850, 0.00150)
+        float3 xformOp:scale = (0.07000, 0.02500, 0.00300)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
+        rel material:binding = </Part/Looks/Alu>
+        rel material:binding:physics = </Part/Looks/Grip>
+        float physxCollision:contactOffset = 0.0015
+        float physxCollision:restOffset = 0
+    }
+    def Cube "b1" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (0.00000, -0.01750, 0.00150)
+        float3 xformOp:scale = (0.07000, 0.00700, 0.00300)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
+        rel material:binding = </Part/Looks/Alu>
+        rel material:binding:physics = </Part/Looks/Grip>
+        float physxCollision:contactOffset = 0.0015
+        float physxCollision:restOffset = 0
+    }
+    def Cube "b2" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (-0.02000, -0.00900, 0.00150)
+        float3 xformOp:scale = (0.03000, 0.01000, 0.00300)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
+        rel material:binding = </Part/Looks/Alu>
+        rel material:binding:physics = </Part/Looks/Grip>
+        float physxCollision:contactOffset = 0.0015
+        float physxCollision:restOffset = 0
+    }
+    def Cube "b3" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (0.02000, -0.00900, 0.00150)
+        float3 xformOp:scale = (0.03000, 0.01000, 0.00300)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
+        rel material:binding = </Part/Looks/Alu>
+        rel material:binding:physics = </Part/Looks/Grip>
+        float physxCollision:contactOffset = 0.0015
+        float physxCollision:restOffset = 0
+    }
+    def Cube "b4" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (0.00000, 0.01950, 0.01100)
+        float3 xformOp:scale = (0.07000, 0.00300, 0.02200)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
+        rel material:binding = </Part/Looks/Alu>
+        rel material:binding:physics = </Part/Looks/Grip>
+        float physxCollision:contactOffset = 0.0015
+        float physxCollision:restOffset = 0
+    }
+    def Cube "b5" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (0.00000, 0.01950, 0.03700)
+        float3 xformOp:scale = (0.07000, 0.00300, 0.00600)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
+        rel material:binding = </Part/Looks/Alu>
+        rel material:binding:physics = </Part/Looks/Grip>
+        float physxCollision:contactOffset = 0.0015
+        float physxCollision:restOffset = 0
+    }
+    def Cube "b6" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (-0.03250, 0.01950, 0.02800)
+        float3 xformOp:scale = (0.00500, 0.00300, 0.01200)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
+        rel material:binding = </Part/Looks/Alu>
+        rel material:binding:physics = </Part/Looks/Grip>
+        float physxCollision:contactOffset = 0.0015
+        float physxCollision:restOffset = 0
+    }
+    def Cube "b7" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (0.00000, 0.01950, 0.02800)
+        float3 xformOp:scale = (0.03600, 0.00300, 0.01200)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
+        rel material:binding = </Part/Looks/Alu>
+        rel material:binding:physics = </Part/Looks/Grip>
+        float physxCollision:contactOffset = 0.0015
+        float physxCollision:restOffset = 0
+    }
+    def Cube "b8" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (0.03250, 0.01950, 0.02800)
+        float3 xformOp:scale = (0.00500, 0.00300, 0.01200)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.78, 0.8, 0.83)]
+        rel material:binding = </Part/Looks/Alu>
+        rel material:binding:physics = </Part/Looks/Grip>
+        float physxCollision:contactOffset = 0.0015
+        float physxCollision:restOffset = 0
+    }
+    def Scope "Looks"
+    {
+        def Material "Alu"
+        {
+            token outputs:surface.connect = </Part/Looks/Alu/Shader.outputs:surface>
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.80, 0.82, 0.85)
+                float inputs:metallic = 0.6
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+        def Material "Grip" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:staticFriction = 0.6
+            float physics:dynamicFriction = 0.5
+            float physics:restitution = 0
+        }
+    }
+}

@@ -1862,7 +1862,7 @@ def Xform "Factory"
         def Cube "b_135" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (-0.62000, 0.86000, 0.95000)
+            double3 xformOp:translate = (0.74000, 0.70000, 0.95000)
             float3 xformOp:scale = (0.04000, 0.04000, 0.45000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             color3f[] primvars:displayColor = [(0.16, 0.17, 0.18)]
@@ -1871,18 +1871,20 @@ def Xform "Factory"
         def Cube "b_136" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (-0.62000, 0.86000, 1.22000)
-            float3 xformOp:scale = (0.32000, 0.03000, 0.21000)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            double3 xformOp:translate = (0.74000, 0.72000, 1.20000)
+            quatf xformOp:orient = (0.968912, 0.000000, 0.000000, -0.247404)
+            float3 xformOp:scale = (0.30000, 0.03000, 0.20000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             color3f[] primvars:displayColor = [(0.2, 0.21, 0.23)]
             rel material:binding = </Factory/Looks/CabDark>
         }
         def Cube "b_137" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (-0.62000, 0.87600, 1.22000)
-            float3 xformOp:scale = (0.29000, 0.00400, 0.18000)
-            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            double3 xformOp:translate = (0.74600, 0.73300, 1.20000)
+            quatf xformOp:orient = (0.968912, 0.000000, 0.000000, -0.247404)
+            float3 xformOp:scale = (0.27000, 0.00400, 0.17000)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             color3f[] primvars:displayColor = [(0.05, 0.12, 0.22)]
             rel material:binding = </Factory/Looks/Screen>
         }
@@ -2131,7 +2133,7 @@ def Xform "Factory"
         def Cube "b_164" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (-1.30000, 0.95000, 0.80000)
+            double3 xformOp:translate = (-1.25000, 0.20000, 0.80000)
             float3 xformOp:scale = (0.62000, 0.42000, 0.03000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             color3f[] primvars:displayColor = [(0.16, 0.17, 0.18)]
@@ -2140,7 +2142,7 @@ def Xform "Factory"
         def Cube "b_165" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (-1.30000, 0.95000, 0.30000)
+            double3 xformOp:translate = (-1.25000, 0.20000, 0.30000)
             float3 xformOp:scale = (0.62000, 0.42000, 0.03000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             color3f[] primvars:displayColor = [(0.16, 0.17, 0.18)]
@@ -2149,7 +2151,7 @@ def Xform "Factory"
         def Cube "b_166" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (-1.59000, 0.76000, 0.45000)
+            double3 xformOp:translate = (-1.54000, 0.01000, 0.45000)
             float3 xformOp:scale = (0.03000, 0.03000, 0.70000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
@@ -2160,7 +2162,7 @@ def Xform "Factory"
             double radius = 0.045
             double height = 0.03
             uniform token axis = "Y"
-            double3 xformOp:translate = (-1.59000, 0.76000, 0.05000)
+            double3 xformOp:translate = (-1.54000, 0.01000, 0.05000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             color3f[] primvars:displayColor = [(0.04, 0.04, 0.04)]
             rel material:binding = </Factory/Looks/Rubber>
@@ -2168,7 +2170,7 @@ def Xform "Factory"
         def Cube "b_168" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (-1.59000, 1.14000, 0.45000)
+            double3 xformOp:translate = (-1.54000, 0.39000, 0.45000)
             float3 xformOp:scale = (0.03000, 0.03000, 0.70000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
@@ -2179,7 +2181,7 @@ def Xform "Factory"
             double radius = 0.045
             double height = 0.03
             uniform token axis = "Y"
-            double3 xformOp:translate = (-1.59000, 1.14000, 0.05000)
+            double3 xformOp:translate = (-1.54000, 0.39000, 0.05000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             color3f[] primvars:displayColor = [(0.04, 0.04, 0.04)]
             rel material:binding = </Factory/Looks/Rubber>
@@ -2187,7 +2189,7 @@ def Xform "Factory"
         def Cube "b_170" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (-1.01000, 0.76000, 0.45000)
+            double3 xformOp:translate = (-0.96000, 0.01000, 0.45000)
             float3 xformOp:scale = (0.03000, 0.03000, 0.70000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
@@ -2198,7 +2200,7 @@ def Xform "Factory"
             double radius = 0.045
             double height = 0.03
             uniform token axis = "Y"
-            double3 xformOp:translate = (-1.01000, 0.76000, 0.05000)
+            double3 xformOp:translate = (-0.96000, 0.01000, 0.05000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             color3f[] primvars:displayColor = [(0.04, 0.04, 0.04)]
             rel material:binding = </Factory/Looks/Rubber>
@@ -2206,7 +2208,7 @@ def Xform "Factory"
         def Cube "b_172" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (-1.01000, 1.14000, 0.45000)
+            double3 xformOp:translate = (-0.96000, 0.39000, 0.45000)
             float3 xformOp:scale = (0.03000, 0.03000, 0.70000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             color3f[] primvars:displayColor = [(0.5, 0.52, 0.55)]
@@ -2217,7 +2219,7 @@ def Xform "Factory"
             double radius = 0.045
             double height = 0.03
             uniform token axis = "Y"
-            double3 xformOp:translate = (-1.01000, 1.14000, 0.05000)
+            double3 xformOp:translate = (-0.96000, 0.39000, 0.05000)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             color3f[] primvars:displayColor = [(0.04, 0.04, 0.04)]
             rel material:binding = </Factory/Looks/Rubber>
@@ -2225,7 +2227,7 @@ def Xform "Factory"
         def Cube "b_174" (prepend apiSchemas = ["MaterialBindingAPI"])
         {
             double size = 1
-            double3 xformOp:translate = (-1.30000, 0.95000, 0.82500)
+            double3 xformOp:translate = (-1.25000, 0.20000, 0.82500)
             float3 xformOp:scale = (0.56000, 0.36000, 0.02000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             color3f[] primvars:displayColor = [(0.16, 0.25, 0.36)]
@@ -2233,7 +2235,7 @@ def Xform "Factory"
         }
         def Xform "part_BRKT_120_175"
         {
-            double3 xformOp:translate = (-1.43000, 0.87000, 0.83500)
+            double3 xformOp:translate = (-1.38000, 0.12000, 0.83500)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             def Cube "b_176" (prepend apiSchemas = ["MaterialBindingAPI"])
             {
@@ -2297,7 +2299,7 @@ def Xform "Factory"
         }
         def Xform "part_FLNG_90_182"
         {
-            double3 xformOp:translate = (-1.17000, 0.87000, 0.83500)
+            double3 xformOp:translate = (-1.12000, 0.12000, 0.83500)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             def Cylinder "c_183" (prepend apiSchemas = ["MaterialBindingAPI"])
             {
@@ -2382,7 +2384,7 @@ def Xform "Factory"
         }
         def Xform "part_MANI_80_191"
         {
-            double3 xformOp:translate = (-1.43000, 1.03500, 0.83500)
+            double3 xformOp:translate = (-1.38000, 0.28500, 0.83500)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             def Cube "b_192" (prepend apiSchemas = ["MaterialBindingAPI"])
             {
@@ -2456,7 +2458,7 @@ def Xform "Factory"
         }
         def Xform "part_BRKT_120_199"
         {
-            double3 xformOp:translate = (-1.17000, 1.03500, 0.83500)
+            double3 xformOp:translate = (-1.12000, 0.28500, 0.83500)
             uniform token[] xformOpOrder = ["xformOp:translate"]
             def Cube "b_200" (prepend apiSchemas = ["MaterialBindingAPI"])
             {
@@ -2522,7 +2524,7 @@ def Xform "Factory"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            double3 xformOp:translate = (-1.30000, 0.95000, 0.31500)
+            double3 xformOp:translate = (-1.25000, 0.20000, 0.31500)
             quatf xformOp:orient = (1.000000, 0.000000, 0.000000, 0.000000)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
             rel material:binding = </Factory/Looks/ToteBlue>
@@ -4681,15 +4683,15 @@ def Xform "Factory"
         prepend apiSchemas = ["MaterialBindingAPI"]
     )
     {
-        double3 xformOp:translate = (-1.30000, 0.69000, 1.05000)
-        quatf xformOp:orient = (0.707107, 0.000000, 0.000000, -0.707107)
+        double3 xformOp:translate = (-1.58000, 0.20000, 0.95000)
+        quatf xformOp:orient = (1.000000, 0.000000, 0.000000, 0.000000)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
         rel material:binding = </Factory/Looks/CabDark>
         def Cube "b_478"
         {
             double size = 1
             double3 xformOp:translate = (0.00000, 0.00000, 0.00000)
-            float3 xformOp:scale = (0.01200, 0.69000, 0.11000)
+            float3 xformOp:scale = (0.01200, 0.55200, 0.08800)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
         def Xform "ink_479" (
@@ -4702,680 +4704,680 @@ def Xform "Factory"
             def Cube "b_480"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.32000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.25600, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_481"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.28000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.22400, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_482"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.32000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.25600, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_483"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.28000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.22400, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_484"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.31500, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.02000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.25200, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.01600, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_485"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.28000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.22400, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_486"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.32000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.25600, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_487"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.30000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.24000, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_488"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.28000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.22400, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_489"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.32000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.25600, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_490"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.28500, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.02000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.22800, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.01600, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_491"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.32000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.25600, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_492"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.28000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.22400, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_493"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.32000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.25600, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_494"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.28000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.22400, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_495"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.24000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.05000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.19200, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.04000, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_496"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.26000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.20800, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_497"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.26000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.20800, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_498"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.24500, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.04000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.19600, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.03200, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_499"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.26000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.20800, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_500"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.26000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.20800, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_501"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.24000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.05000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.19200, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.04000, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_502"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.20000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.16000, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_503"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.16000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.12800, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_504"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.20000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.16000, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_505"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.16000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.12800, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_506"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.19000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.15200, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_507"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.17000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.13600, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_508"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.18000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.14400, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_509"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.19000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.15200, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_510"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.17000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.13600, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_511"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.20000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.16000, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_512"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.16000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.12800, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_513"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.20000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.16000, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_514"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.16000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.12800, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_515"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.12000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.05000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.09600, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.04000, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_516"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.12000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.09600, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_517"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.12000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.09600, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_518"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.12000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.09600, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_519"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.12000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.09600, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_520"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.12000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.09600, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_521"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.12000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.09600, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_522"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.00000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.03000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.00000, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.02400, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_523"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.00000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.00000, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_524"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.00000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.00000, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_525"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.00000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.00000, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_526"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.00000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.00000, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_527"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.00000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.00000, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_528"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, 0.00000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.03000, 0.01000)
+                double3 xformOp:translate = (-0.00800, 0.00000, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.02400, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_529"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.04000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.03200, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_530"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.08000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.06400, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_531"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.04000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.03200, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_532"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.08000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.06400, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_533"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.04500, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.02000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.03600, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.01600, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_534"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.08000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.06400, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_535"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.04000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.03200, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_536"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.06000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.04800, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_537"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.08000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.06400, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_538"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.04000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.03200, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_539"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.07500, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.02000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.06000, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.01600, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_540"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.04000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.03200, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_541"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.08000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.06400, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_542"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.04000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.03200, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_543"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.08000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.06400, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_544"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.12500, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.04000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.10000, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.03200, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_545"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.10000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.08000, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_546"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.10000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.08000, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_547"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.12000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.03000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.09600, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.02400, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_548"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.14000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.11200, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_549"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.14000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.11200, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_550"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.11500, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.04000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.09200, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.03200, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_551"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.18000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.05000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.14400, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.04000, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_552"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.16000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.12800, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_553"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.16000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.12800, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_554"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.17500, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.04000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.14000, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.03200, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_555"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.16000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.12800, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_556"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.16000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.12800, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_557"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.18000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.05000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.14400, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.04000, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_558"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.23500, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.04000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.18800, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.03200, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_559"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.22000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.17600, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_560"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.26000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.20800, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_561"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.22000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.17600, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_562"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.26000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.20800, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_563"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.23500, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.04000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.18800, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.03200, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_564"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.22000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.17600, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_565"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.24000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.19200, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_566"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.22000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.17600, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_567"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.25000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.20000, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_568"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.22000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.17600, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_569"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.26000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.20800, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_570"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.30000, 0.03000)
-                float3 xformOp:scale = (0.00400, 0.05000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.24000, 0.02400)
+                float3 xformOp:scale = (0.00400, 0.04000, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_571"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.30000, 0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.24000, 0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_572"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.30000, 0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.24000, 0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_573"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.30000, -0.00000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.24000, 0.00000)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_574"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.30000, -0.01000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.24000, -0.00800)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_575"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.30000, -0.02000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.24000, -0.01600)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
             def Cube "b_576"
             {
                 double size = 1
-                double3 xformOp:translate = (-0.00800, -0.30000, -0.03000)
-                float3 xformOp:scale = (0.00400, 0.01000, 0.01000)
+                double3 xformOp:translate = (-0.00800, -0.24000, -0.02400)
+                float3 xformOp:scale = (0.00400, 0.00800, 0.00800)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }

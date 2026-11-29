@@ -147,9 +147,9 @@ for dx, dy, lx, ly in ((0, 0.06, 0.14, 0.006), (0, -0.06, 0.14, 0.006), (0.07, 0
     w.box((RJ[0] + dx, RJ[1] + dy, TOP + 0.04), (lx, ly, 0.08), "RejectRed")
 
 # ---- 6. operator side: HMI, e-stop, scanners, 4G modem -----------------------------------
-w.box((-0.62, 0.86, 0.95), (0.04, 0.04, 0.45), "Steel")                # HMI arm post
-w.box((-0.62, 0.86, 1.22), (0.32, 0.03, 0.21), "CabDark")
-w.box((-0.62, 0.876, 1.22), (0.29, 0.004, 0.18), "Screen")
+w.box((0.74, 0.70, 0.95), (0.04, 0.04, 0.45), "Steel")                 # HMI on a post at the front-right corner
+w.box((0.74, 0.72, 1.20), (0.30, 0.03, 0.20), "CabDark", q=qz(-0.5))
+w.box((0.746, 0.733, 1.20), (0.27, 0.004, 0.17), "Screen", q=qz(-0.5))
 w.box((0.50, Y1 + 0.02, TOP - 0.03), (0.08, 0.04, 0.06), "Yellow")     # e-stop housing
 w.cyl((0.50, Y1 + 0.045, TOP - 0.03), 0.022, 0.025, "LightRed", axis="Y")
 for x in (X0 + 0.05, X1 - 0.05):
@@ -175,7 +175,7 @@ w.close()
 
 # ---- 8. the other half of "one robot, one man": spare insert cart + jigging -------------
 w.open("OperatorWork")
-CX, CY = -1.30, 0.95
+CX, CY = -1.25, 0.20
 w.box((CX, CY, 0.80), (0.62, 0.42, 0.03), "Steel")                     # cart top
 w.box((CX, CY, 0.30), (0.62, 0.42, 0.03), "Steel")
 for dx in (-0.29, 0.29):
@@ -203,7 +203,7 @@ w.close()
 
 # ---- 9. signs --------------------------------------------------------------------------
 sign(["PLUG STATION V3"], (-0.04, Y0 - 0.02, 1.55), yaw=-math.pi / 2, pix=0.014)
-sign(["NEXT INSERT"], (CX, CY - 0.26, 1.05), yaw=-math.pi / 2, pix=0.010)
+sign(["NEXT INSERT"], (CX - 0.33, CY, 0.95), yaw=0.0, pix=0.008)
 sign(["TO JIGGING"], (JX, JY - 0.30, 1.20), yaw=-math.pi / 2, pix=0.010)
 sign(["OPERATOR ZONE", "ROBOT SLOWS"], (X1 + 0.45, Y1 + 0.50, 0.40), yaw=-math.pi / 2, pix=0.008)
 

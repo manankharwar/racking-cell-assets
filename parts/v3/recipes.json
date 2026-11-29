@@ -1,0 +1,52 @@
+{
+  "_note": "v3 plugging station test parts. Units: metres, part frame origin at the centre of the part's bottom face, z up. Each hole: x, y in the part frame, d = hole diameter, plug = which plug size goes in it, dye_out = pull this plug before the black dye stage (Mystical_Croc).",
+  "plugs": {
+    "S": {"label": "small silicone plug, 8 mm hole", "shank_r": 0.0042, "shank_h": 0.012, "cap_r": 0.0065, "cap_h": 0.004, "color": "red"},
+    "L": {"label": "large silicone plug, 14 mm hole", "shank_r": 0.0072, "shank_h": 0.014, "cap_r": 0.0105, "cap_h": 0.005, "color": "blue"}
+  },
+  "parts": {
+    "BRKT-120": {
+      "label": "mounting bracket", "shape": "box", "size": [0.12, 0.06, 0.010],
+      "holes": [
+        {"x": -0.045, "y": -0.018, "d": 0.008, "plug": "S"},
+        {"x": -0.045, "y": 0.018, "d": 0.008, "plug": "S"},
+        {"x": 0.045, "y": -0.018, "d": 0.008, "plug": "S", "dye_out": true},
+        {"x": 0.045, "y": 0.018, "d": 0.008, "plug": "S", "dye_out": true},
+        {"x": 0.0, "y": 0.0, "d": 0.014, "plug": "L"}
+      ]
+    },
+    "FLNG-90": {
+      "label": "round flange", "shape": "disc", "size": [0.09, 0.09, 0.012],
+      "holes": [
+        {"x": 0.0, "y": 0.0, "d": 0.014, "plug": "L"},
+        {"x": 0.032, "y": 0.0, "d": 0.008, "plug": "S"},
+        {"x": 0.016, "y": 0.02771, "d": 0.008, "plug": "S"},
+        {"x": -0.016, "y": 0.02771, "d": 0.008, "plug": "S"},
+        {"x": -0.032, "y": 0.0, "d": 0.008, "plug": "S"},
+        {"x": -0.016, "y": -0.02771, "d": 0.008, "plug": "S"},
+        {"x": 0.016, "y": -0.02771, "d": 0.008, "plug": "S"}
+      ]
+    },
+    "MANI-80": {
+      "label": "manifold block", "shape": "box", "size": [0.08, 0.08, 0.030],
+      "holes": [
+        {"x": -0.018, "y": 0.0, "d": 0.014, "plug": "L"},
+        {"x": 0.018, "y": 0.0, "d": 0.014, "plug": "L", "dye_out": true},
+        {"x": -0.028, "y": -0.028, "d": 0.008, "plug": "S"},
+        {"x": 0.028, "y": -0.028, "d": 0.008, "plug": "S"},
+        {"x": -0.028, "y": 0.028, "d": 0.008, "plug": "S"},
+        {"x": 0.028, "y": 0.028, "d": 0.008, "plug": "S"}
+      ]
+    }
+  },
+  "fixture": {
+    "_note": "fixture insert on the station table: nominal part centres (sim frame) in the 4 nests",
+    "top_z": 0.78,
+    "slots": [
+      {"part": "BRKT-120", "xy": [-0.17, 0.39], "yaw_deg": 0},
+      {"part": "FLNG-90", "xy": [0.09, 0.39], "yaw_deg": 0},
+      {"part": "MANI-80", "xy": [-0.17, 0.555], "yaw_deg": 0},
+      {"part": "BRKT-120", "xy": [0.09, 0.555], "yaw_deg": 0}
+    ]
+  }
+}

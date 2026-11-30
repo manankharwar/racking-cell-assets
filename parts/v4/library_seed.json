@@ -1,0 +1,286 @@
+{
+ "_note": "v4 recipe library as shipped on day one (the 'atlas'). Keyed by part number; inserts keyed by tag code. A station that teaches a new part writes it here and every station on the fleet gets it.",
+ "plugs": {
+  "S": {
+   "label": "small silicone plug, 8 mm hole",
+   "shank_r": 0.0042,
+   "shank_h": 0.012,
+   "cap_r": 0.0065,
+   "cap_h": 0.004,
+   "color": "red"
+  },
+  "L": {
+   "label": "large silicone plug, 14 mm hole",
+   "shank_r": 0.0072,
+   "shank_h": 0.014,
+   "cap_r": 0.0105,
+   "cap_h": 0.005,
+   "color": "blue"
+  }
+ },
+ "parts": {
+  "BRKT-120": {
+   "label": "mounting bracket",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.06,
+    0.01
+   ],
+   "holes": [
+    {
+     "x": -0.045,
+     "y": -0.018,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.045,
+     "y": 0.018,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.045,
+     "y": -0.018,
+     "d": 0.008,
+     "plug": "S",
+     "dye_out": true
+    },
+    {
+     "x": 0.045,
+     "y": 0.018,
+     "d": 0.008,
+     "plug": "S",
+     "dye_out": true
+    },
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "d": 0.014,
+     "plug": "L"
+    }
+   ],
+   "source": "shipped"
+  },
+  "FLNG-90": {
+   "label": "round flange",
+   "shape": "disc",
+   "size": [
+    0.09,
+    0.09,
+    0.012
+   ],
+   "holes": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "d": 0.014,
+     "plug": "L"
+    },
+    {
+     "x": 0.032,
+     "y": 0.0,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.016,
+     "y": 0.02771,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.016,
+     "y": 0.02771,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.032,
+     "y": 0.0,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.016,
+     "y": -0.02771,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.016,
+     "y": -0.02771,
+     "d": 0.008,
+     "plug": "S"
+    }
+   ],
+   "source": "shipped"
+  },
+  "MANI-80": {
+   "label": "manifold block",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.08,
+    0.03
+   ],
+   "holes": [
+    {
+     "x": -0.018,
+     "y": 0.0,
+     "d": 0.014,
+     "plug": "L"
+    },
+    {
+     "x": 0.018,
+     "y": 0.0,
+     "d": 0.014,
+     "plug": "L",
+     "dye_out": true
+    },
+    {
+     "x": -0.028,
+     "y": -0.028,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.028,
+     "y": -0.028,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.028,
+     "y": 0.028,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.028,
+     "y": 0.028,
+     "d": 0.008,
+     "plug": "S"
+    }
+   ],
+   "source": "shipped"
+  }
+ },
+ "inserts": {
+  "5": {
+   "type": "A",
+   "label": "INS-A  bracket / flange / manifold",
+   "nests": [
+    {
+     "part": "BRKT-120",
+     "xy": [
+      -0.17,
+      0.39
+     ],
+     "yaw_deg": 0
+    },
+    {
+     "part": "FLNG-90",
+     "xy": [
+      0.09,
+      0.39
+     ],
+     "yaw_deg": 0
+    },
+    {
+     "part": "MANI-80",
+     "xy": [
+      -0.17,
+      0.555
+     ],
+     "yaw_deg": 0
+    },
+    {
+     "part": "BRKT-120",
+     "xy": [
+      0.09,
+      0.555
+     ],
+     "yaw_deg": 0
+    }
+   ]
+  },
+  "12": {
+   "type": "B",
+   "label": "INS-B  4x pump housing",
+   "nests": [
+    {
+     "part": "HSNG-70",
+     "xy": [
+      -0.17,
+      0.39
+     ],
+     "yaw_deg": 0
+    },
+    {
+     "part": "HSNG-70",
+     "xy": [
+      0.09,
+      0.39
+     ],
+     "yaw_deg": 0
+    },
+    {
+     "part": "HSNG-70",
+     "xy": [
+      -0.17,
+      0.555
+     ],
+     "yaw_deg": 0
+    },
+    {
+     "part": "HSNG-70",
+     "xy": [
+      0.09,
+      0.555
+     ],
+     "yaw_deg": 0
+    }
+   ]
+  },
+  "19": {
+   "type": "C",
+   "label": "INS-C  mixed",
+   "nests": [
+    {
+     "part": "HSNG-70",
+     "xy": [
+      -0.17,
+      0.39
+     ],
+     "yaw_deg": 0
+    },
+    {
+     "part": "BRKT-120",
+     "xy": [
+      0.09,
+      0.39
+     ],
+     "yaw_deg": 0
+    },
+    {
+     "part": "FLNG-90",
+     "xy": [
+      -0.17,
+      0.555
+     ],
+     "yaw_deg": 0
+    },
+    {
+     "part": "MANI-80",
+     "xy": [
+      0.09,
+      0.555
+     ],
+     "yaw_deg": 0
+    }
+   ]
+  }
+ }
+}

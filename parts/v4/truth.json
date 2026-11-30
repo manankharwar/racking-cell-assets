@@ -1,0 +1,255 @@
+{
+ "_note": "v4 ground truth: every part as built (the station never reads this; it is used to draw the USD and to score how well the station taught a new part). Units m, part frame origin = centre of the bottom face, z up.",
+ "plugs": {
+  "S": {
+   "label": "small silicone plug, 8 mm hole",
+   "shank_r": 0.0042,
+   "shank_h": 0.012,
+   "cap_r": 0.0065,
+   "cap_h": 0.004,
+   "color": "red"
+  },
+  "L": {
+   "label": "large silicone plug, 14 mm hole",
+   "shank_r": 0.0072,
+   "shank_h": 0.014,
+   "cap_r": 0.0105,
+   "cap_h": 0.005,
+   "color": "blue"
+  }
+ },
+ "parts": {
+  "BRKT-120": {
+   "label": "mounting bracket",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.06,
+    0.01
+   ],
+   "holes": [
+    {
+     "x": -0.045,
+     "y": -0.018,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.045,
+     "y": 0.018,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.045,
+     "y": -0.018,
+     "d": 0.008,
+     "plug": "S",
+     "dye_out": true
+    },
+    {
+     "x": 0.045,
+     "y": 0.018,
+     "d": 0.008,
+     "plug": "S",
+     "dye_out": true
+    },
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "d": 0.014,
+     "plug": "L"
+    }
+   ]
+  },
+  "FLNG-90": {
+   "label": "round flange",
+   "shape": "disc",
+   "size": [
+    0.09,
+    0.09,
+    0.012
+   ],
+   "holes": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "d": 0.014,
+     "plug": "L"
+    },
+    {
+     "x": 0.032,
+     "y": 0.0,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.016,
+     "y": 0.02771,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.016,
+     "y": 0.02771,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.032,
+     "y": 0.0,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.016,
+     "y": -0.02771,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.016,
+     "y": -0.02771,
+     "d": 0.008,
+     "plug": "S"
+    }
+   ]
+  },
+  "MANI-80": {
+   "label": "manifold block",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.08,
+    0.03
+   ],
+   "holes": [
+    {
+     "x": -0.018,
+     "y": 0.0,
+     "d": 0.014,
+     "plug": "L"
+    },
+    {
+     "x": 0.018,
+     "y": 0.0,
+     "d": 0.014,
+     "plug": "L",
+     "dye_out": true
+    },
+    {
+     "x": -0.028,
+     "y": -0.028,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.028,
+     "y": -0.028,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.028,
+     "y": 0.028,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.028,
+     "y": 0.028,
+     "d": 0.008,
+     "plug": "S"
+    }
+   ]
+  },
+  "HSNG-70": {
+   "label": "pump housing",
+   "shape": "box",
+   "size": [
+    0.07,
+    0.07,
+    0.035
+   ],
+   "holes": [
+    {
+     "x": 0.022,
+     "y": 0.022,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.022,
+     "y": 0.022,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": 0.022,
+     "y": -0.022,
+     "d": 0.008,
+     "plug": "S"
+    },
+    {
+     "x": -0.018,
+     "y": -0.018,
+     "d": 0.014,
+     "plug": "L"
+    }
+   ]
+  }
+ },
+ "inserts": {
+  "A": {
+   "code": 5,
+   "nests": [
+    "BRKT-120",
+    "FLNG-90",
+    "MANI-80",
+    "BRKT-120"
+   ],
+   "bits": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "B": {
+   "code": 12,
+   "nests": [
+    "HSNG-70",
+    "HSNG-70",
+    "HSNG-70",
+    "HSNG-70"
+   ],
+   "bits": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "C": {
+   "code": 19,
+   "nests": [
+    "HSNG-70",
+    "BRKT-120",
+    "FLNG-90",
+    "MANI-80"
+   ],
+   "bits": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  }
+ }
+}

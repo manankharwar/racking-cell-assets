@@ -1,0 +1,377 @@
+{
+ "_note": "V5 CAD library. Each hole: face (+X..-Z), u/v on that face from its centre (m), visible diameter d, thread callout, plug class, mask (True = plug it, False = drawing says leave open). Plug forces are assumptions until the bench test measures them.",
+ "plugs": {
+  "S": {
+   "label": "flanged tapered silicone plug, M6-M8 / 6-8.5 mm holes",
+   "hole_d": [
+    0.006,
+    0.0085
+   ],
+   "shank_r": 0.0042,
+   "shank_h": 0.012,
+   "cap_r": 0.0065,
+   "cap_h": 0.004,
+   "color": "red",
+   "F_ins": 15.0,
+   "F_ret": 12.0,
+   "F_tug": 6.0,
+   "capture": 0.0009,
+   "free_entry": 0.004
+  },
+  "M": {
+   "label": "flanged tapered silicone plug, M10-M12 / 8.5-12 mm holes",
+   "hole_d": [
+    0.0085,
+    0.012
+   ],
+   "shank_r": 0.0057,
+   "shank_h": 0.013,
+   "cap_r": 0.0085,
+   "cap_h": 0.0045,
+   "color": "green",
+   "F_ins": 22.0,
+   "F_ret": 18.0,
+   "F_tug": 8.0,
+   "capture": 0.0012,
+   "free_entry": 0.0045
+  },
+  "L": {
+   "label": "flanged tapered silicone plug, G1/4-M16 / 12-16 mm holes",
+   "hole_d": [
+    0.012,
+    0.016
+   ],
+   "shank_r": 0.0072,
+   "shank_h": 0.014,
+   "cap_r": 0.0105,
+   "cap_h": 0.005,
+   "color": "blue",
+   "F_ins": 30.0,
+   "F_ret": 25.0,
+   "F_tug": 10.0,
+   "capture": 0.0015,
+   "free_entry": 0.005
+  }
+ },
+ "parts": {
+  "MANI-6F": {
+   "label": "hydraulic manifold block, ports on all 6 faces",
+   "size": [
+    0.068,
+    0.056,
+    0.048
+   ],
+   "mass": 0.47,
+   "holes": [
+    {
+     "id": "Z1",
+     "face": "+Z",
+     "u": -0.017,
+     "v": 0.01,
+     "d": 0.011,
+     "thread": "M12x1.5",
+     "plug": "M",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "Z2",
+     "face": "+Z",
+     "u": 0.017,
+     "v": 0.01,
+     "d": 0.011,
+     "thread": "M12x1.5",
+     "plug": "M",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "Z3",
+     "face": "+Z",
+     "u": 0.0,
+     "v": -0.015,
+     "d": 0.008,
+     "thread": "M8x1.25",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "Z4",
+     "face": "+Z",
+     "u": -0.024,
+     "v": -0.017,
+     "d": 0.008,
+     "thread": "drain/vent",
+     "plug": "S",
+     "mask": false,
+     "note": "drawing: anodize through, leave open"
+    },
+    {
+     "id": "z1",
+     "face": "-Z",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 0.014,
+     "thread": "G1/4",
+     "plug": "L",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "z2",
+     "face": "-Z",
+     "u": -0.024,
+     "v": 0.017,
+     "d": 0.008,
+     "thread": "M6x1",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "z3",
+     "face": "-Z",
+     "u": 0.024,
+     "v": -0.017,
+     "d": 0.008,
+     "thread": "M6x1",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "X1",
+     "face": "+X",
+     "u": 0.0,
+     "v": 0.012,
+     "d": 0.011,
+     "thread": "M10x1",
+     "plug": "M",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "x1",
+     "face": "-X",
+     "u": 0.0,
+     "v": 0.012,
+     "d": 0.011,
+     "thread": "M10x1",
+     "plug": "M",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "Y1",
+     "face": "+Y",
+     "u": -0.019,
+     "v": 0.0,
+     "d": 0.008,
+     "thread": "M8x1.25",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "Y2",
+     "face": "+Y",
+     "u": 0.019,
+     "v": 0.0,
+     "d": 0.008,
+     "thread": "M8x1.25",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "y1",
+     "face": "-Y",
+     "u": -0.019,
+     "v": 0.0,
+     "d": 0.008,
+     "thread": "M8x1.25",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "y2",
+     "face": "-Y",
+     "u": 0.019,
+     "v": 0.0,
+     "d": 0.008,
+     "thread": "M8x1.25",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    }
+   ]
+  },
+  "BLOK-5F": {
+   "label": "sensor block, clean top datum face",
+   "size": [
+    0.064,
+    0.052,
+    0.044
+   ],
+   "mass": 0.38,
+   "holes": [
+    {
+     "id": "z1",
+     "face": "-Z",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 0.014,
+     "thread": "M16x1.5",
+     "plug": "L",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "z2",
+     "face": "-Z",
+     "u": -0.022,
+     "v": 0.016,
+     "d": 0.008,
+     "thread": "M6x1",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "z3",
+     "face": "-Z",
+     "u": 0.022,
+     "v": -0.016,
+     "d": 0.008,
+     "thread": "M6x1",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "X1",
+     "face": "+X",
+     "u": 0.0,
+     "v": -0.012,
+     "d": 0.008,
+     "thread": "M8x1.25",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "x1",
+     "face": "-X",
+     "u": 0.0,
+     "v": -0.012,
+     "d": 0.008,
+     "thread": "M8x1.25",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "Y1",
+     "face": "+Y",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 0.011,
+     "thread": "M12x1.5",
+     "plug": "M",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "Y2",
+     "face": "+Y",
+     "u": 0.02,
+     "v": 0.008,
+     "d": 0.008,
+     "thread": "M6x1",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "y1",
+     "face": "-Y",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 0.011,
+     "thread": "M12x1.5",
+     "plug": "M",
+     "mask": true,
+     "note": ""
+    }
+   ]
+  },
+  "VALV-3F": {
+   "label": "valve body, ports on 3 faces",
+   "size": [
+    0.05,
+    0.044,
+    0.04
+   ],
+   "mass": 0.22,
+   "holes": [
+    {
+     "id": "z1",
+     "face": "-Z",
+     "u": -0.012,
+     "v": 0.0,
+     "d": 0.011,
+     "thread": "M10x1",
+     "plug": "M",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "z2",
+     "face": "-Z",
+     "u": 0.012,
+     "v": 0.0,
+     "d": 0.011,
+     "thread": "M10x1",
+     "plug": "M",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "X1",
+     "face": "+X",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 0.008,
+     "thread": "M8x1.25",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "x1",
+     "face": "-X",
+     "u": 0.0,
+     "v": 0.004,
+     "d": 0.008,
+     "thread": "M8x1.25",
+     "plug": "S",
+     "mask": true,
+     "note": ""
+    },
+    {
+     "id": "x2",
+     "face": "-X",
+     "u": 0.012,
+     "v": -0.01,
+     "d": 0.006,
+     "thread": "pilot",
+     "plug": "S",
+     "mask": false,
+     "note": "leave open"
+    }
+   ]
+  }
+ }
+}

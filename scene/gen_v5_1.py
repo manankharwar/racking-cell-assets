@@ -254,7 +254,7 @@ for k, (hx, hy) in C["heads"].items():
     w.box((hx, hy - HH - 0.012, HT - 0.035), (0.03, 0.025, 0.05), "CabDark")            # escapement + blow-feed block
 for xx in (0.0, 0.42):                                                                   # sign posts behind the feeders
     w.box((xx, -0.655, (TOP + 1.05) / 2), (0.02, 0.02, 1.05 - TOP), "Steel")
-sign(["XS #10-24 M5   S 1/4-20 M6", "M 5/16 M8   L 3/8 M10"], (0.21, -0.648, 1.10), yaw=math.pi / 2, pix=0.006)
+sign(["XS #10-24 M4   S 1/4-20 M5 M6", "M 5/16 M8   L 3/8 M10"], (0.21, -0.648, 1.10), yaw=math.pi / 2, pix=0.006)
 RB = C["plug_reject"]
 w.box((RB[0], RB[1], TOP + 0.004), (0.12, 0.10, 0.008), "RejectRed")
 for dx, dy, lx, ly in ((0, 0.05, 0.12, 0.006), (0, -0.05, 0.12, 0.006), (0.06, 0, 0.006, 0.10), (-0.06, 0, 0.006, 0.10)):

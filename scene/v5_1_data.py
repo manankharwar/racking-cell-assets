@@ -47,9 +47,9 @@ THREADS = {
 # (load cell + test block) measures them.
 ORDER = ["XS", "S", "M", "L", "XL"]
 PLUGS = {
-    "XS": {"sku": "Essentra STP006020D", "serves": "#10-24, M4-M5", "tip_d": 0.0016, "top_d": 0.0051, "H": 0.0191,
+    "XS": {"sku": "Essentra STP006020D", "serves": "#10-24, M4", "tip_d": 0.0016, "top_d": 0.0051, "H": 0.0191,
            "color": "yellow", "F_seat": 10.0, "F_ret": 8.0, "F_tug": 4.0, "delta_n": 0.0015, "enabled": True},
-    "S":  {"sku": "Essentra STP012025", "serves": "1/4-20, M6", "tip_d": 0.0032, "top_d": 0.0063, "H": 0.0191,
+    "S":  {"sku": "Essentra STP012025", "serves": "1/4-20, M6, M5", "tip_d": 0.0032, "top_d": 0.0063, "H": 0.0191,
            "color": "red", "F_seat": 14.0, "F_ret": 11.0, "F_tug": 5.5, "delta_n": 0.0015, "enabled": True},
     "M":  {"sku": "Essentra STP018034-10C", "serves": "5/16-18, M8", "tip_d": 0.0047, "top_d": 0.0087, "H": 0.0254,
            "color": "green", "F_seat": 18.0, "F_ret": 14.5, "F_tug": 7.0, "delta_n": 0.0015, "enabled": True},

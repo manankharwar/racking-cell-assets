@@ -3,7 +3,7 @@
  "plugs": {
   "XS": {
    "sku": "Essentra STP006020D",
-   "serves": "#10-24, M4-M5",
+   "serves": "#10-24, M4",
    "tip_d": 0.0016,
    "top_d": 0.0051,
    "H": 0.0191,
@@ -18,7 +18,7 @@
   },
   "S": {
    "sku": "Essentra STP012025",
-   "serves": "1/4-20, M6",
+   "serves": "1/4-20, M6, M5",
    "tip_d": 0.0032,
    "top_d": 0.0063,
    "H": 0.0191,

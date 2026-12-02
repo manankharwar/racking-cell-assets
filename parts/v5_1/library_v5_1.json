@@ -1,0 +1,653 @@
+{
+ "_note": "V5.1 CAD library. Each hole: face (+X..-Z), u/v on that face from its centre (m), thread, drilled diameter d, entry chamfer diameter (None = sharp edge), blind depth (None = through), mask (True = plug it, False = drawing says leave open), bore_wall (True = inside a bore: a person plugs it). Plug geometry from the Essentra catalogue; forces are assumptions until the bench measures them.",
+ "plugs": {
+  "XS": {
+   "sku": "Essentra STP006020D",
+   "serves": "#10-24, M4-M5",
+   "tip_d": 0.0016,
+   "top_d": 0.0051,
+   "H": 0.0191,
+   "color": "yellow",
+   "F_seat": 10.0,
+   "F_ret": 8.0,
+   "F_tug": 4.0,
+   "delta_n": 0.0015,
+   "enabled": true,
+   "cap_r": 0.00255,
+   "pocket": 0.003
+  },
+  "S": {
+   "sku": "Essentra STP012025",
+   "serves": "1/4-20, M6",
+   "tip_d": 0.0032,
+   "top_d": 0.0063,
+   "H": 0.0191,
+   "color": "red",
+   "F_seat": 14.0,
+   "F_ret": 11.0,
+   "F_tug": 5.5,
+   "delta_n": 0.0015,
+   "enabled": true,
+   "cap_r": 0.00315,
+   "pocket": 0.003
+  },
+  "M": {
+   "sku": "Essentra STP018034-10C",
+   "serves": "5/16-18, M8",
+   "tip_d": 0.0047,
+   "top_d": 0.0087,
+   "H": 0.0254,
+   "color": "green",
+   "F_seat": 18.0,
+   "F_ret": 14.5,
+   "F_tug": 7.0,
+   "delta_n": 0.0015,
+   "enabled": true,
+   "cap_r": 0.00435,
+   "pocket": 0.003
+  },
+  "L": {
+   "sku": "Essentra STP025037D",
+   "serves": "3/8-16, M10",
+   "tip_d": 0.0064,
+   "top_d": 0.0095,
+   "H": 0.0191,
+   "color": "blue",
+   "F_seat": 22.0,
+   "F_ret": 17.5,
+   "F_tug": 8.5,
+   "delta_n": 0.0015,
+   "enabled": true,
+   "cap_r": 0.00475,
+   "pocket": 0.003
+  },
+  "XL": {
+   "sku": "Essentra STP031050C (height assumed)",
+   "serves": "M12",
+   "tip_d": 0.0079,
+   "top_d": 0.0127,
+   "H": 0.0254,
+   "color": "magenta",
+   "F_seat": 28.0,
+   "F_ret": 22.0,
+   "F_tug": 11.0,
+   "delta_n": 0.0015,
+   "enabled": false,
+   "cap_r": 0.00635,
+   "pocket": 0.003
+  }
+ },
+ "order": [
+  "XS",
+  "S",
+  "M",
+  "L",
+  "XL"
+ ],
+ "rules": {
+  "sigma": 0.00024,
+  "leadin_normal": 0.00073,
+  "leadin_min": 0.00045,
+  "chamfer_eta": 0.6,
+  "depth_margin": 0.001,
+  "min_protrude": 0.0045,
+  "spiral_reach": 0.001,
+  "foam_depth": 0.015
+ },
+ "threads": {
+  "#10-24": {
+   "drilled": 0.0038,
+   "major": 0.00483
+  },
+  "M5x0.8": {
+   "drilled": 0.0042,
+   "major": 0.005
+  },
+  "1/4-20": {
+   "drilled": 0.0051,
+   "major": 0.00635
+  },
+  "M6x1": {
+   "drilled": 0.005,
+   "major": 0.006
+  },
+  "5/16-18": {
+   "drilled": 0.0066,
+   "major": 0.00794
+  },
+  "M8x1.25": {
+   "drilled": 0.0068,
+   "major": 0.008
+  },
+  "3/8-16": {
+   "drilled": 0.0084,
+   "major": 0.00953
+  },
+  "M10x1.5": {
+   "drilled": 0.0085,
+   "major": 0.01
+  },
+  "M12x1.75": {
+   "drilled": 0.0102,
+   "major": 0.012
+  }
+ },
+ "parts": {
+  "MANI-6F": {
+   "label": "hydraulic manifold block, ports on all 6 faces",
+   "size": [
+    0.068,
+    0.056,
+    0.048
+   ],
+   "mass": 0.47,
+   "finish": "Type II clear",
+   "holes": [
+    {
+     "id": "Z1",
+     "face": "+Z",
+     "u": -0.017,
+     "v": 0.01,
+     "thread": "3/8-16",
+     "d": 0.0084,
+     "chamfer_d": 0.01003,
+     "depth": 0.018,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "Z2",
+     "face": "+Z",
+     "u": 0.017,
+     "v": 0.01,
+     "thread": "3/8-16",
+     "d": 0.0084,
+     "chamfer_d": 0.01003,
+     "depth": 0.018,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "Z3",
+     "face": "+Z",
+     "u": 0.0,
+     "v": -0.015,
+     "thread": "M8x1.25",
+     "d": 0.0068,
+     "chamfer_d": 0.0085,
+     "depth": 0.018,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "Z4",
+     "face": "+Z",
+     "u": -0.024,
+     "v": -0.017,
+     "thread": "vent",
+     "d": 0.005,
+     "chamfer_d": null,
+     "depth": null,
+     "mask": false,
+     "note": "drawing: anodize through, leave open",
+     "bore_wall": false
+    },
+    {
+     "id": "z1",
+     "face": "-Z",
+     "u": 0.0,
+     "v": 0.0,
+     "thread": "M10x1.5",
+     "d": 0.0085,
+     "chamfer_d": 0.0105,
+     "depth": 0.02,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "z2",
+     "face": "-Z",
+     "u": -0.024,
+     "v": 0.017,
+     "thread": "1/4-20",
+     "d": 0.0051,
+     "chamfer_d": 0.00685,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "z3",
+     "face": "-Z",
+     "u": 0.024,
+     "v": -0.017,
+     "thread": "1/4-20",
+     "d": 0.0051,
+     "chamfer_d": 0.00685,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "X1",
+     "face": "+X",
+     "u": 0.0,
+     "v": 0.012,
+     "thread": "M10x1.5",
+     "d": 0.0085,
+     "chamfer_d": 0.0105,
+     "depth": 0.02,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "x1",
+     "face": "-X",
+     "u": 0.0,
+     "v": 0.012,
+     "thread": "M10x1.5",
+     "d": 0.0085,
+     "chamfer_d": 0.0105,
+     "depth": 0.02,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "Y1",
+     "face": "+Y",
+     "u": -0.019,
+     "v": 0.0,
+     "thread": "M6x1",
+     "d": 0.005,
+     "chamfer_d": 0.006500000000000001,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "Y2",
+     "face": "+Y",
+     "u": 0.019,
+     "v": 0.0,
+     "thread": "M6x1",
+     "d": 0.005,
+     "chamfer_d": 0.006500000000000001,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "y1",
+     "face": "-Y",
+     "u": -0.019,
+     "v": 0.0,
+     "thread": "M6x1",
+     "d": 0.005,
+     "chamfer_d": 0.006500000000000001,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "y2",
+     "face": "-Y",
+     "u": 0.019,
+     "v": 0.0,
+     "thread": "M6x1",
+     "d": 0.005,
+     "chamfer_d": 0.006500000000000001,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    }
+   ]
+  },
+  "BLOK-5F": {
+   "label": "sensor block: central sensor bore (anodized) with a cross-drilled #10-24 vent in its wall",
+   "size": [
+    0.064,
+    0.052,
+    0.044
+   ],
+   "mass": 0.38,
+   "finish": "Type II black",
+   "holes": [
+    {
+     "id": "z1",
+     "face": "-Z",
+     "u": 0.0,
+     "v": 0.0,
+     "thread": "sensor bore",
+     "d": 0.016,
+     "chamfer_d": null,
+     "depth": null,
+     "mask": false,
+     "note": "anodize inside, leave open",
+     "bore_wall": false
+    },
+    {
+     "id": "zb",
+     "face": "-Z",
+     "u": 0.0,
+     "v": 0.0,
+     "thread": "#10-24",
+     "d": 0.0038,
+     "chamfer_d": 0.00533,
+     "depth": 0.01,
+     "mask": true,
+     "note": "cross hole in the bore wall",
+     "bore_wall": true
+    },
+    {
+     "id": "z2",
+     "face": "-Z",
+     "u": -0.022,
+     "v": 0.016,
+     "thread": "1/4-20",
+     "d": 0.0051,
+     "chamfer_d": 0.00685,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "z3",
+     "face": "-Z",
+     "u": 0.022,
+     "v": -0.016,
+     "thread": "1/4-20",
+     "d": 0.0051,
+     "chamfer_d": 0.00685,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "X1",
+     "face": "+X",
+     "u": 0.0,
+     "v": -0.012,
+     "thread": "M8x1.25",
+     "d": 0.0068,
+     "chamfer_d": 0.0085,
+     "depth": 0.018,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "x1",
+     "face": "-X",
+     "u": 0.0,
+     "v": -0.012,
+     "thread": "M8x1.25",
+     "d": 0.0068,
+     "chamfer_d": 0.0085,
+     "depth": 0.018,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "Y1",
+     "face": "+Y",
+     "u": 0.0,
+     "v": 0.0,
+     "thread": "M10x1.5",
+     "d": 0.0085,
+     "chamfer_d": 0.0105,
+     "depth": 0.02,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "Y2",
+     "face": "+Y",
+     "u": 0.02,
+     "v": 0.008,
+     "thread": "#10-24",
+     "d": 0.0038,
+     "chamfer_d": 0.00533,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "y1",
+     "face": "-Y",
+     "u": 0.0,
+     "v": 0.0,
+     "thread": "M10x1.5",
+     "d": 0.0085,
+     "chamfer_d": 0.0105,
+     "depth": 0.02,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    }
+   ]
+  },
+  "VALV-3F": {
+   "label": "valve body, ports on 3 faces",
+   "size": [
+    0.05,
+    0.044,
+    0.04
+   ],
+   "mass": 0.22,
+   "finish": "Type II clear",
+   "holes": [
+    {
+     "id": "z1",
+     "face": "-Z",
+     "u": -0.012,
+     "v": 0.0,
+     "thread": "3/8-16",
+     "d": 0.0084,
+     "chamfer_d": 0.01003,
+     "depth": 0.018,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "z2",
+     "face": "-Z",
+     "u": 0.012,
+     "v": 0.0,
+     "thread": "3/8-16",
+     "d": 0.0084,
+     "chamfer_d": 0.01003,
+     "depth": 0.018,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "X1",
+     "face": "+X",
+     "u": 0.0,
+     "v": 0.0,
+     "thread": "5/16-18",
+     "d": 0.0066,
+     "chamfer_d": 0.00844,
+     "depth": 0.018,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "x1",
+     "face": "-X",
+     "u": 0.0,
+     "v": 0.004,
+     "thread": "5/16-18",
+     "d": 0.0066,
+     "chamfer_d": 0.00844,
+     "depth": 0.018,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "x2",
+     "face": "-X",
+     "u": 0.012,
+     "v": -0.01,
+     "thread": "pilot",
+     "d": 0.004,
+     "chamfer_d": null,
+     "depth": null,
+     "mask": false,
+     "note": "leave open",
+     "bore_wall": false
+    }
+   ]
+  },
+  "BRKT-4F": {
+   "label": "sensor bracket, hardcoat: blind #10-24 and 1/4-20 holes",
+   "size": [
+    0.062,
+    0.04,
+    0.024
+   ],
+   "mass": 0.16,
+   "finish": "Type III hardcoat",
+   "holes": [
+    {
+     "id": "B1",
+     "face": "+Z",
+     "u": -0.022,
+     "v": 0.01,
+     "thread": "#10-24",
+     "d": 0.0038,
+     "chamfer_d": 0.00533,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "B2",
+     "face": "+Z",
+     "u": 0.022,
+     "v": 0.01,
+     "thread": "#10-24",
+     "d": 0.0038,
+     "chamfer_d": 0.00533,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "B3",
+     "face": "+Z",
+     "u": -0.022,
+     "v": -0.01,
+     "thread": "#10-24",
+     "d": 0.0038,
+     "chamfer_d": 0.00533,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "B4",
+     "face": "+Z",
+     "u": 0.022,
+     "v": -0.01,
+     "thread": "#10-24",
+     "d": 0.0038,
+     "chamfer_d": 0.00533,
+     "depth": 0.009,
+     "mask": true,
+     "note": "short blind hole: the XS plug would bottom out",
+     "bore_wall": false
+    },
+    {
+     "id": "B5",
+     "face": "+Z",
+     "u": 0.0,
+     "v": 0.0,
+     "thread": "#10-24",
+     "d": 0.0038,
+     "chamfer_d": null,
+     "depth": 0.009,
+     "mask": true,
+     "note": "short blind hole, no chamfer: no plug fits with enough lead-in",
+     "bore_wall": false
+    },
+    {
+     "id": "Y1",
+     "face": "+Y",
+     "u": -0.018,
+     "v": 0.0,
+     "thread": "1/4-20",
+     "d": 0.0051,
+     "chamfer_d": 0.00685,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "Y2",
+     "face": "+Y",
+     "u": 0.018,
+     "v": 0.0,
+     "thread": "1/4-20",
+     "d": 0.0051,
+     "chamfer_d": 0.00685,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "z1",
+     "face": "-Z",
+     "u": 0.012,
+     "v": 0.0,
+     "thread": "M6x1",
+     "d": 0.005,
+     "chamfer_d": 0.006500000000000001,
+     "depth": 0.016,
+     "mask": true,
+     "note": "",
+     "bore_wall": false
+    },
+    {
+     "id": "x1",
+     "face": "-X",
+     "u": 0.0,
+     "v": 0.0,
+     "thread": "1/4-20",
+     "d": 0.0051,
+     "chamfer_d": 0.00685,
+     "depth": 0.012,
+     "mask": false,
+     "note": "datum pin hole, leave open",
+     "bore_wall": false
+    }
+   ]
+  }
+ }
+}

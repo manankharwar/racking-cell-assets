@@ -16,3 +16,9 @@ Each part comes in two files:
 - `<part>_visual.usda`: same shape with no physics, used while the gripper carries it.
 
 `gen_parts.py` regenerates all of them.
+
+## `parts/v5_2/`
+
+Models added for the V5.2 sim (the V5.1 parts are unchanged and still load from `parts/v5_1/`):
+- `body_CHK-4H.usda`: a plain test block with four reference holes, used by the start-of-shift check.
+- `body_HSNG-4F.usda`, `done_HSNG-4F.usda`, `cap_HSNG-4F_*.usda`: a generic housing used to demo teaching a new part.

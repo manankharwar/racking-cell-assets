@@ -70,24 +70,6 @@ def box(st, path, center, size, m):
     return c
 
 
-def cyl(st, path, center, r, h, m, axis="Z"):
-    c = UsdGeom.Cylinder.Define(st, path)
-    c.CreateRadiusAttr(r)
-    c.CreateHeightAttr(h)
-    c.CreateAxisAttr(axis)
-    UsdGeom.Xformable(c).AddTranslateOp().Set(Gf.Vec3d(*center))
-    bind(c, m)
-    return c
-
-
-def sphere(st, path, center, r, m):
-    s = UsdGeom.Sphere.Define(st, path)
-    s.CreateRadiusAttr(r)
-    UsdGeom.Xformable(s).AddTranslateOp().Set(Gf.Vec3d(*center))
-    bind(s, m)
-    return s
-
-
 def mesh(st, path, pts, faces, m):
     """pts: list of (x,y,z); faces: list of index tuples. Smooth vertex normals computed here."""
     n = [Gf.Vec3f(0, 0, 0) for _ in pts]
@@ -108,6 +90,44 @@ def mesh(st, path, pts, faces, m):
     g.CreateDoubleSidedAttr(True)
     bind(g, m)
     return g
+
+
+def cyl(st, path, center, r, h, m, axis="Z", n=64):
+    """closed cylinder as a smooth mesh (UsdGeom.Cylinder renders with few sides)."""
+    def place(u, v, w):  # u,v radial, w along axis
+        if axis == "Z":
+            return (center[0] + u, center[1] + v, center[2] + w)
+        if axis == "Y":
+            return (center[0] + u, center[1] + w, center[2] + v)
+        return (center[0] + w, center[1] + u, center[2] + v)
+    pts, faces = [], []
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        pts.append(place(r * math.cos(a), r * math.sin(a), -h / 2))
+        pts.append(place(r * math.cos(a), r * math.sin(a), h / 2))
+    for k in range(n):
+        k2 = (k + 1) % n
+        faces.append((2 * k, 2 * k2, 2 * k2 + 1, 2 * k + 1))
+    for w, flip in ((h / 2, False), (-h / 2, True)):
+        c = len(pts)
+        pts.append(place(0, 0, w))
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            pts.append(place(r * math.cos(a), r * math.sin(a), w))
+        for k in range(n):
+            f = (c, c + 1 + k, c + 1 + (k + 1) % n)
+            faces.append(f[::-1] if flip else f)
+    if axis == "Y":  # place() mirrors for Y; flip winding so normals point out
+        faces = [f[::-1] for f in faces]
+    return mesh(st, path, pts, faces, m)
+
+
+def sphere(st, path, center, r, m):
+    s = UsdGeom.Sphere.Define(st, path)
+    s.CreateRadiusAttr(r)
+    UsdGeom.Xformable(s).AddTranslateOp().Set(Gf.Vec3d(*center))
+    bind(s, m)
+    return s
 
 
 def bead_profile(nu=9):
@@ -170,18 +190,18 @@ def build_vise_part():
     paint = mat(st, "VisePaint", (0.13, 0.19, 0.28), 0.2, 0.45)
     steel = mat(st, "Steel", (0.55, 0.56, 0.58), 0.9, 0.28)
     dark = mat(st, "DarkSteel", (0.08, 0.08, 0.09), 0.6, 0.4)
-    alu = mat(st, "Alu", (0.80, 0.81, 0.83), 0.85, 0.22)
-    alu_face = mat(st, "AluFace", (0.86, 0.87, 0.89), 0.9, 0.12)
+    alu = mat(st, "Alu", (0.78, 0.79, 0.81), 0.8, 0.34)
+    alu_face = mat(st, "AluFace", (0.82, 0.83, 0.85), 0.85, 0.22)
     hole = mat(st, "Hole", (0.015, 0.015, 0.017), 0.3, 0.6)
     chamf = mat(st, "Chamfer", (0.62, 0.63, 0.66), 0.95, 0.18)
     # vise
     box(st, "/Root/Vise/Base", (0, 0.02, 0.0175), (0.20, 0.17, 0.035), paint)
     box(st, "/Root/Vise/LugL", (-0.115, 0.02, 0.006), (0.03, 0.12, 0.012), paint)
     box(st, "/Root/Vise/LugR", (0.115, 0.02, 0.006), (0.03, 0.12, 0.012), paint)
-    box(st, "/Root/Vise/FixedJawBody", (0, -0.058, 0.05), (0.15, 0.022, 0.03), paint)
-    box(st, "/Root/Vise/FixedJawPlate", (0, -0.0425, 0.05), (0.13, 0.009, 0.028), steel)
-    box(st, "/Root/Vise/MoveJawBody", (0, 0.058, 0.05), (0.15, 0.022, 0.03), paint)
-    box(st, "/Root/Vise/MoveJawPlate", (0, 0.0425, 0.05), (0.13, 0.009, 0.028), steel)
+    box(st, "/Root/Vise/FixedJawBody", (0, -0.055, 0.05), (0.15, 0.022, 0.03), paint)
+    box(st, "/Root/Vise/FixedJawPlate", (0, -0.0395, 0.05), (0.13, 0.009, 0.028), steel)
+    box(st, "/Root/Vise/MoveJawBody", (0, 0.055, 0.05), (0.15, 0.022, 0.03), paint)
+    box(st, "/Root/Vise/MoveJawPlate", (0, 0.0395, 0.05), (0.13, 0.009, 0.028), steel)
     box(st, "/Root/Vise/Carriage", (0, 0.085, 0.045), (0.07, 0.04, 0.02), paint)
     cyl(st, "/Root/Vise/Screw", (0, 0.13, 0.05), 0.007, 0.07, steel, "Y")
     cyl(st, "/Root/Vise/ScrewHub", (0, 0.168, 0.05), 0.011, 0.012, dark, "Y")
